@@ -1,0 +1,17 @@
+{
+  "name": "studentos",
+  "version": "1.0.0",
+  "description": "All-in-one productivity workspace for students: tasks, timetable, focus, notes, flashcards, planner, analytics and school sync.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tests/server.mjs 8080",
+    "test": "node --test --test-concurrency=1 tests/e2e.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
