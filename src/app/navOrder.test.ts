@@ -11,8 +11,9 @@ describe('sidebar order', () => {
   });
   it('moves pages and never hides settings', () => {
     const nav = defaultNav();
-    const order = movePage(nav, 'tasks', -1);
-    expect(order.indexOf('tasks')).toBe(0);
+    const order = movePage(nav, 'calendar', -1);
+    expect(order.indexOf('calendar')).toBe(0);
+    expect(order.indexOf('dashboard')).toBe(1);
     const hidden = visiblePages({ ...nav, hidden: ['tasks', 'settings'] }).map(p => p.id);
     expect(hidden).not.toContain('tasks');
     expect(hidden).toContain('settings');
