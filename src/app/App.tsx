@@ -6,7 +6,6 @@ import { Toaster } from '@/ui/Toaster';
 import { TaskEditorHost } from '@/pages/tasks/TaskEditor';
 import { resumeTimer } from '@/pages/focus/engine';
 import { startReminders } from '@/pages/reminders/engine';
-import { toast } from '@/ui/toast';
 import { ErrorBoundary } from './ErrorBoundary';
 import { pageById, PAGES } from './pages';
 import { navigate, openHelp, openSearch, useHelpOpen, useRoute, useSearchOpen, type PageId } from './router';
