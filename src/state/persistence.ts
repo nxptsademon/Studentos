@@ -17,7 +17,7 @@ const LS_KEY = 'studentos.workspace.v1';
 export const desktopStorage: StorageAdapter = {
   kind: 'desktop',
   load: () => invoke<string | null>('load_workspace'),
-  save: json => invoke<void>('save_workspace', { json }),
+  save: async json => { await invoke<unknown>('save_workspace', { json }); },
   location: () => invoke<string>('workspace_location')
 };
 

@@ -39,7 +39,7 @@ describe('workspace controller', () => {
 
   it('does not record no-op or unlabeled changes', () => {
     const n = appStore.get().undo.length;
-    update('Nothing', d => { d.prefs.accent = d.prefs.accent; });
+    update('Nothing', d => { d.prefs.accent = String(d.prefs.accent); });
     update(null, d => { d.profile.quickNote = 'hello'; });
     expect(appStore.get().undo.length).toBe(n);
     expect(appStore.get().ws!.profile.quickNote).toBe('hello');
