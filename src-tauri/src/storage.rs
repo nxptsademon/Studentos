@@ -13,7 +13,7 @@ const FILE: &str = "workspace.json";
 const BACKUP: &str = "workspace.backup.json";
 const MAX_BYTES: usize = 64 * 1024 * 1024;
 
-fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
+pub(crate) fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
     let dir = app
         .path()
         .app_data_dir()
