@@ -13,6 +13,7 @@ import { changeStatus } from '@/pages/tasks/actions';
 import { openTaskEditor } from '@/pages/tasks/editorStore';
 import { LessonEditor } from '@/pages/timetable/LessonEditor';
 import { SubjectEditor } from './SubjectEditor';
+import { GradeGoal, SubjectFiles } from './SubjectExtras';
 import { timer } from '@/pages/focus/engine';
 import { openNote } from '@/pages/notes/viewState';
 
@@ -198,7 +199,9 @@ function SubjectDetail({ ws, s }: { ws: Workspace; s: Subject }) {
             )}
           </Card>
           <Grades ws={ws} s={s} />
+          <GradeGoal s={s} />
           <Resources s={s} />
+          <SubjectFiles ws={ws} s={s} />
         </div>
 
         <div className="col-stack">

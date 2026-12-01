@@ -302,6 +302,8 @@ export interface Prefs {
   alerts: { reminder: AlertSound; timer: AlertSound; volume: number };
   /** Closing the window keeps StudentOS running in the system tray (so reminders still fire). */
   closeToTray: boolean;
+  backup: { enabled: boolean; dir: string; keep: number; last: string };
+  updates: { auto: boolean; lastCheck: string; skip: string };
   /** Saved custom themes. */
   themes: SavedTheme[];
 }

@@ -8,7 +8,12 @@ import { resumeTimer } from '@/pages/focus/engine';
 import { startReminders } from '@/pages/reminders/engine';
 import { ErrorBoundary } from './ErrorBoundary';
 import { pageById, PAGES } from './pages';
-import { navigate, openHelp, openSearch, useHelpOpen, useRoute, useSearchOpen, type PageId } from './router';
+import { navigate, openHelp, openQuickAdd, openSearch, toggleTools, useHelpOpen, useQuickAddOpen, useRoute, useSearchOpen, useToolsOpen, type PageId } from './router';
+import { startDesktopServices } from './desktopServices';
+import { ToolsPanel } from './ToolsPanel';
+import { QuickAdd } from '@/pages/tasks/QuickAdd';
+import { Modal } from '@/ui/Modal';
+import { SNAPSHOT_KEY } from '@/tools/snapshot';
 import { Onboarding } from './Onboarding';
 import { ShortcutsHelp } from './ShortcutsHelp';
 import { SearchPalette } from './SearchPalette';
@@ -23,7 +28,21 @@ let welcomed = false;
 function SearchHost() {
   const open = useSearchOpen();
   const help = useHelpOpen();
-  return <>{open && <SearchPalette onClose={() => openSearch(false)} />}{help && <ShortcutsHelp onClose={() => openHelp(false)} />}</>;
+  const quick = useQuickAddOpen();
+  const tools = useToolsOpen();
+  return (
+    <>
+      {open && <SearchPalette onClose={() => openSearch(false)} />}
+      {help && <ShortcutsHelp onClose={() => openHelp(false)} />}
+      {tools && <ToolsPanel onClose={() => toggleTools(false)} />}
+      {quick && (
+        <Modal title="Quick add task" onClose={() => openQuickAdd(false)}>
+          <QuickAdd autoFocus onAdded={() => openQuickAdd(false)} />
+          <p className="faint small">Type naturally: “Essay draft fri 5pm !high #history”. Press Enter to add, Esc to close.</p>
+        </Modal>
+      )}
+    </>
+  );
 }
 
 function Shell() {
@@ -55,11 +74,16 @@ export function App() {
   const closeToTray = prefs?.closeToTray;
   useEffect(() => { if (closeToTray !== undefined) void setCloseToTray(closeToTray).catch(() => undefined); }, [closeToTray]);
   useApplyTheme(prefs);
+  useEffect(() => {
+    if (!prefs) return;
+    try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ ...prefs, look: { ...prefs.look, wallImage: '' } })); } catch { /* storage full */ }
+  }, [prefs]);
   useGlobalShortcuts();
 
   useEffect(() => {
     if (status !== 'ready') return;
     resumeTimer();
+    startDesktopServices();
     startReminders();
     if (firstRun && !welcomed) { welcomed = true; setOnboard(true); }
   }, [status, firstRun]);

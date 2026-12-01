@@ -84,3 +84,50 @@ export function layoutLanes<T extends { start: string; end: string }>(list: T[])
   flush();
   return out;
 }
+
+/** First free slot of `len` minutes on `date` (weekdays 15:00–22:00, weekends 10:00–20:00), around busy items. */
+export function findSlot(ws: Workspace, date: ISODate, len: number, now = nowMins(), todayIso = today()): [number, number] | null {
+  const wd = new Date(`${date}T12:00`).getDay(), weekend = wd === 0 || wd === 6;
+  let s = weekend ? 600 : 900;
+  const hi = weekend ? 1200 : 1320;
+  if (date === todayIso) s = Math.max(s, Math.ceil((now + 15) / 15) * 15);
+  const busy = calendarItems(ws, [date], { class: true, event: true, block: true, task: false }).filter(x => !x.allDay).map(x => [mins(x.start), mins(x.end)] as const);
+  while (s + len <= hi) {
+    const e = s + len;
+    const clash = busy.find(([a, z]) => s < z + 10 && e > a - 10);
+    if (!clash) return [s, e];
+    s = Math.ceil((clash[1] + 10) / 15) * 15;
+  }
+  return null;
+}
+
+export interface RevisionPlan { exam: string; title: string; subject: string; date: ISODate; topics: string[]; minutes: number; from: ISODate }
+
+/**
+ * Spread revision sessions for an exam: one block per topic (cycling twice when there is time),
+ * then a full review the day before. Mutates `ws.blocks`; returns the added blocks.
+ */
+export function planRevision(ws: Workspace, p: RevisionPlan, now = nowMins(), todayIso = today()): StudyBlock[] {
+  const start = p.from < todayIso ? todayIso : p.from;
+  const days: ISODate[] = [];
+  for (let d = start; d < p.date; d = addDays(d, 1)) days.push(d);
+  if (!days.length) return [];
+  const topics = p.topics.length ? p.topics : ['Revision'];
+  const sessions = [...topics.map(t => `${p.title}: ${t}`)];
+  if (days.length >= topics.length * 2 + 1) sessions.push(...topics.map(t => `${p.title}: ${t} (2nd pass)`));
+  const placed: StudyBlock[] = [];
+  const lastDay = days[days.length - 1]!;
+  const spread = days.length > 1 ? days.slice(0, -1) : days;
+  sessions.forEach((title, i) => {
+    const target = Math.floor((i * spread.length) / sessions.length);
+    for (let k = target; k < spread.length; k++) {
+      const slot = findSlot(ws, spread[k]!, p.minutes, now, todayIso);
+      if (slot) { const b: StudyBlock = { id: uid(), title, date: spread[k]!, start: hm(slot[0]), end: hm(slot[1]), subject: p.subject, auto: true, done: false }; ws.blocks.push(b); placed.push(b); return; }
+    }
+  });
+  if (days.length > 1) {
+    const slot = findSlot(ws, lastDay, Math.max(p.minutes, 60), now, todayIso);
+    if (slot) { const b: StudyBlock = { id: uid(), title: `${p.title}: full review`, date: lastDay, start: hm(slot[0]), end: hm(slot[1]), subject: p.subject, auto: true, done: false }; ws.blocks.push(b); placed.push(b); }
+  }
+  return placed;
+}

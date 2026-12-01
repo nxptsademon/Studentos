@@ -1,5 +1,6 @@
 /** Dashboard widgets. Each reads the workspace directly and handles its own empty state. */
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { GoalsEditor } from './GoalsEditor';
 import { addDays, diffDays, dow, duration, fmt, longDate, mins, monday, monthGrid, nowMins, relative, time12, today, weekdayName } from '@/core/dates';
 import { hashStr } from '@/core/ids';
 import { attendancePct, bestStreak, classesOn, goalValue, grade, letter, minutesByDay, streak, termGpa, weekFocusHours, weekTasksDone } from '@/core/stats';
@@ -228,8 +229,10 @@ export function ProgressWidget() {
 
 export function GoalsWidget() {
   const ws = useWs();
+  const [editing, setEditing] = useState(false);
   return (
-    <Card title="Goals" icon="target">
+    <Card title="Goals" icon="target" action={<button type="button" className="card-link" onClick={() => setEditing(true)}>Edit</button>}>
+      {editing && <GoalsEditor onClose={() => setEditing(false)} />}
       {ws.goals.length === 0 ? <EmptyState icon="target" title="No goals yet">Set weekly goals for focus time, tasks or flashcards.</EmptyState> : (
         <div className="list">
           {ws.goals.slice(0, 5).map(g => {

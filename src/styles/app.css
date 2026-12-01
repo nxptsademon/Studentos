@@ -635,3 +635,53 @@ textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vert
 .quickadd .hint { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
 .qa-preview { display: flex; gap: 6px; flex-wrap: wrap; margin: -6px 0 12px 4px; }
 .nav-sep { height: 1px; background: var(--line); margin: 10px 8px; }
+
+/* ---------- calculator ---------- */
+.calc { display: flex; flex-direction: column; gap: 10px; }
+.calc-screen { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-2); padding: 8px 10px; }
+.calc-mode { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; font: 600 10.5px var(--mono); padding: 2px 6px; color: var(--ink-3); }
+.calc-mode.on { color: var(--acc); border-color: var(--acc-line); }
+.calc-input { width: 100%; border: 0; outline: none; background: transparent; text-align: right; font-size: 26px; padding: 6px 0 0; color: var(--ink); }
+.calc-out { text-align: right; font-size: 14px; color: var(--ink-2); min-height: 20px; }
+.calc-out.err { color: var(--bad); font-family: var(--font); font-size: 12.5px; }
+.calc-pad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.ck { height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); font: 550 14.5px var(--font); color: var(--ink); }
+.ck:hover { background: var(--panel-2); }
+.ck:active { transform: scale(0.96); }
+.ck.op { color: var(--acc); font-size: 17px; }
+.ck.fn { background: var(--panel-2); color: var(--ink-2); }
+.ck.eq { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); font-size: 18px; }
+.calc.compact .ck { height: 34px; font-size: 13.5px; }
+.calc-hist { display: flex; flex-direction: column; gap: 2px; }
+.calc-h { display: flex; justify-content: space-between; gap: 12px; border: 0; background: none; padding: 4px 6px; border-radius: 6px; font-size: 12.5px; text-align: left; }
+.calc-h:hover { background: var(--panel-2); }
+/* floating in-app tools panel */
+.float-panel { position: fixed; z-index: 140; width: 340px; background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--radius) + 2px); box-shadow: var(--shadow-2); display: flex; flex-direction: column; }
+.float-head { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--line); cursor: move; font-weight: 600; font-size: 13px; }
+.float-body { padding: 12px; overflow: auto; max-height: calc(100vh - 140px); }
+
+/* ---------- files ---------- */
+.file-row { grid-template-columns: auto minmax(0, 1fr) 170px auto auto auto !important; }
+.fv-page { display: flex; flex-direction: column; height: 100%; padding-bottom: 16px; }
+.fv { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); min-height: calc(100vh - var(--titlebar) - 110px); }
+.fv.with-calc { grid-template-columns: minmax(0, 1fr) 330px; }
+.fv-main { padding: 0; overflow: hidden; }
+.fv-frame { width: 100%; height: 100%; border: 0; background: #fff; }
+.fv-img { height: 100%; overflow: auto; display: grid; place-items: center; background: var(--panel-2); }
+.fv-img img { max-width: 100%; }
+.fv-media { width: 100%; height: 100%; background: #000; }
+.fv-side { overflow: auto; }
+
+/* ---------- tools window ---------- */
+.tools-win { height: 100%; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); }
+.tools-bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 10px; background: var(--chrome); font-size: 13px; }
+.tools-bar .tb-btn { height: 28px; width: 30px; display: grid; place-items: center; border: 0; background: transparent; border-radius: 7px; color: var(--ink-2); }
+.tools-bar .tb-btn:hover { background: var(--chrome-hover); color: var(--ink); }
+.tools-bar .tb-btn.on { color: var(--acc); }
+.tools-tabs { padding: 10px 10px 0; }
+.tools-tabs .seg { width: 100%; }
+.tools-tabs .seg button { flex: 1; justify-content: center; }
+.tools-body { flex: 1; overflow: auto; padding: 10px; }
+.mt { margin-top: var(--gap); }
+.file-chip { gap: 6px; line-height: 24px; } .file-chip .plain-btn { display: inline-flex; align-items: center; gap: 4px; }
+.goal-out { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 8px; min-height: 40px; }

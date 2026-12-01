@@ -14,6 +14,9 @@ import { Badge, Button, Card, Segmented, Switch } from '@/ui/kit';
 import { toast } from '@/ui/toast';
 import { SoundsSection } from './SoundsSection';
 import { ThemesSection } from './ThemesSection';
+import { BackupsCard } from './BackupsCard';
+import { checkForUpdates } from '@/app/desktopServices';
+import { isDesktop } from '@/platform/desktop';
 
 const SECTIONS: readonly { id: string; label: string; icon: IconName }[] = [
   { id: 'appearance', label: 'Appearance', icon: 'wand' },
@@ -192,12 +195,13 @@ function DataPrefs() {
   );
 }
 
-function About() {
+function About({ p }: { p: Prefs }) {
   return (
     <Card title="About StudentOS" icon="info">
-      <Pref title="Version" sub="Desktop app built with Tauri 2, React and TypeScript."><span className="mono">{__APP_VERSION__}</span></Pref>
+      <Pref title="Version" sub="Desktop app built with Tauri 2, React and TypeScript."><span className="mono">{__APP_VERSION__}</span>{isDesktop() && <Button size="sm" icon="refresh" onClick={() => void checkForUpdates(true)}>Check for updates</Button>}</Pref>
+      {isDesktop() && <Pref title="Install updates automatically" sub="Checks GitHub once a day and offers new versions."><Switch label="Automatic updates" checked={p.updates.auto} onChange={v => update('Toggle automatic updates', w => { w.prefs.updates.auto = v; })} /></Pref>}
       <Pref title="Keyboard shortcuts">
-        <span className="small muted"><kbd>Ctrl</kbd> <kbd>K</kbd> Search · <kbd>Ctrl</kbd> <kbd>Z</kbd> Undo · <kbd>Ctrl</kbd> <kbd>/</kbd> All shortcuts</span>
+        <span className="small muted"><kbd>Ctrl</kbd> <kbd>K</kbd> Search · <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>K</kbd> Calculator · <kbd>Ctrl</kbd> <kbd>/</kbd> All shortcuts</span>
       </Pref>
     </Card>
   );
@@ -223,8 +227,8 @@ export function SettingsPage() {
           {active === 'themes' && <ThemesSection p={prefs} />}
           {active === 'sounds' && <SoundsSection p={prefs} />}
           {active === 'dashboard' && <DashboardPrefs p={prefs} />}
-          {active === 'data' && <DataPrefs />}
-          {active === 'about' && <About />}
+          {active === 'data' && <><DataPrefs /><div className="mt" /><BackupsCard p={prefs} /></>}
+          {active === 'about' && <About p={prefs} />}
         </div>
       </div>
     </div>

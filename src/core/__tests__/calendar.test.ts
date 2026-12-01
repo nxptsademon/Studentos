@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { autoSchedule, calendarItems, layoutLanes } from '../calendar';
+import { autoSchedule, calendarItems, findSlot, layoutLanes, planRevision } from '../calendar';
 import { createSampleWorkspace } from '../seed';
 import { newTask } from '../tasks';
 import type { Workspace } from '../types';
@@ -40,5 +40,14 @@ describe('calendar', () => {
   it('lays out overlapping items side by side', () => {
     const r = layoutLanes([{ start: '09:00', end: '10:00' }, { start: '09:30', end: '10:30' }, { start: '11:00', end: '12:00' }]);
     expect(r.map(x => [x.lane, x.lanes])).toEqual([[0, 2], [1, 2], [0, 1]]);
+  });
+  it('finds free slots and plans exam revision before the exam', () => {
+    const w = ws();
+    expect(findSlot(w, '2026-12-01', 60, 8 * 60, '2026-12-01')).toEqual([975, 1035]); // after the 15:00 class
+    const placed = planRevision(w, { exam: 'e', title: 'Calculus exam', subject: 's1', date: '2026-12-10', topics: ['Series', 'Integrals', 'ODEs'], minutes: 45, from: '2026-12-01' }, 8 * 60, '2026-12-01');
+    expect(placed.length).toBe(7); // 3 topics × 2 passes + full review
+    expect(placed.every(b => b.date < '2026-12-10')).toBe(true);
+    expect(placed.at(-1)).toMatchObject({ title: 'Calculus exam: full review', date: '2026-12-09' });
+    expect(new Set(placed.map(b => b.date)).size).toBeGreaterThan(3);
   });
 });

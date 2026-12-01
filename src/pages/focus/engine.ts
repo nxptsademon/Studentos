@@ -11,7 +11,7 @@ import { notify } from '@/platform/notify';
 import { chime, playSound } from '@/platform/sound';
 import { toast } from '@/ui/toast';
 
-const KEY = 'studentos.timer.v1';
+import { TIMER_KEY as KEY } from '@/tools/snapshot';
 function load(): TimerState {
   try { const raw = localStorage.getItem(KEY); if (raw) return { ...initialTimer(), ...(JSON.parse(raw) as Partial<TimerState>) }; } catch { /* ignore */ }
   return initialTimer();

@@ -3,7 +3,7 @@ import { isDesktop, onMaximizeChange, windowAction } from '@/platform/desktop';
 import { useApp } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import { performUndo } from './actions';
-import { navigate, useRoute } from './router';
+import { navigate, toggleTools, useRoute } from './router';
 import { timerText, useTimer } from '@/pages/focus/engine';
 import { notify } from '@/platform/notify';
 import { appStore } from '@/state/workspace';
@@ -38,6 +38,9 @@ export function TitleBar({ title }: { title: string }) {
         <button type="button" className="tb-btn" onClick={performUndo} disabled={!lastUndo}
           title={lastUndo ? `Undo “${lastUndo}” (Ctrl+Z)` : 'Nothing to undo'} aria-label={lastUndo ? `Undo ${lastUndo}` : 'Nothing to undo'}>
           <Icon name="undo" size="sm" /><span>Undo</span>
+        </button>
+        <button type="button" className="tb-btn" onClick={() => toggleTools()} title="Calculator (Ctrl+Shift+K pops it out on top of other apps)" aria-label="Calculator">
+          <Icon name="calc" size="sm" />
         </button>
         <button type="button" className="tb-btn" onClick={() => navigate('settings')} title="Settings (Ctrl+,)" aria-label="Settings">
           <Icon name="gear" size="sm" />

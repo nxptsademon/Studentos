@@ -2,6 +2,16 @@
 
 All notable changes to StudentOS are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] — 2026-12-01
+
+### Added
+- Scientific calculator (safe parser, degrees/radians, history, keyboard input) as a floating panel in the app and in an always-on-top **Tools window** (`Ctrl+Shift+K`) with timer remote and quick add — usable over any other app.
+- **Files**: attach PDFs, images and documents to subjects and tasks (copied into StudentOS), view them in-app with the calculator beside, or open them in their own app.
+- Global quick add from anywhere in Windows (`Ctrl+Shift+Space`).
+- Start with Windows (quietly in the tray), automatic update check and one-click install from GitHub Releases.
+- Daily automatic backups with a choosable folder (e.g. OneDrive), retention and one-click restore.
+- "What do I need?" final-grade calculator on each subject; exam revision planner in the calendar; weekly goals editor.
+
 ## [0.6.0] — 2026-12-01
 
 ### Added

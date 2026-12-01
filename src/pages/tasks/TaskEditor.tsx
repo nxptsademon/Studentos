@@ -11,6 +11,7 @@ import { Confirm, Field, Modal } from '@/ui/Modal';
 import { toast } from '@/ui/toast';
 import { closeTaskEditor, useTaskEditor } from './editorStore';
 import { timer } from '@/pages/focus/engine';
+import { addFiles, viewFile } from '@/pages/files/fileStore';
 import { navigate } from '@/app/router';
 
 type ItemKind = 'checklist' | 'subtasks';
@@ -199,6 +200,21 @@ function Editor({ id, defaults }: { id: string | null; defaults: Partial<Task> }
         </Field>
         <ItemList kind="checklist" items={d.checklist} onChange={checklist => set({ checklist })} />
         <ItemList kind="subtasks" items={d.subtasks ?? []} onChange={subtasks => set({ subtasks })} />
+        <div className="field full">
+          <div className="row"><span className="field-label">Files</span><span className="spacer" />
+            <Button size="sm" variant="ghost" icon="clip" onClick={() => void addFiles(d.subject).then(fs => { if (fs.length) set({ attachments: [...d.attachments, ...fs.map(f => f.id)] }); })}>Attach file</Button>
+          </div>
+          {d.attachments.length > 0 && (
+            <div className="chips">
+              {d.attachments.map(id => { const f = ws.files.find(x => x.id === id); return f ? (
+                <span key={id} className="tag file-chip">
+                  <button type="button" className="plain-btn" onClick={() => { viewFile(id); closeTaskEditor(); navigate('files'); }} title="Open with calculator beside it"><Icon name="clip" size="sm" />{f.name}</button>
+                  <button type="button" className="plain-btn" aria-label={`Remove ${f.name}`} onClick={() => set({ attachments: d.attachments.filter(a => a !== id) })}><Icon name="x" size="sm" /></button>
+                </span>
+              ) : null; })}
+            </div>
+          )}
+        </div>
       </form>
     </Modal>
   );

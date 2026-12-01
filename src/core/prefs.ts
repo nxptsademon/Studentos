@@ -34,6 +34,6 @@ export function defaultPrefs(): Prefs {
     breakReminders: true, notify: { assignment: true, exam: true, homework: true, event: true, study: true },
     pomodoro: { focus: 25, short: 5, long: 15, every: 4 }, custom: { focus: 50, brk: 10 }, countdown: 30,
     look: defaultAppearance(), nav: defaultNav(), dashboards: defaultDashboards(), activeDash: 'main', dashLocked: false,
-    startPage: 'dashboard', greeting: true, greetName: '', quotes: true, customQuotes: [], city: '', alerts: { reminder: 'bell', timer: 'chime', volume: 0.7 }, themes: [], closeToTray: true
+    startPage: 'dashboard', greeting: true, greetName: '', quotes: true, customQuotes: [], city: '', alerts: { reminder: 'bell', timer: 'chime', volume: 0.7 }, themes: [], closeToTray: true, backup: { enabled: true, dir: '', keep: 14, last: '' }, updates: { auto: true, lastCheck: '', skip: '' }
   };
 }

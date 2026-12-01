@@ -9,6 +9,7 @@ import { Button, Segmented } from '@/ui/kit';
 import { toast } from '@/ui/toast';
 import { openTaskEditor } from '@/pages/tasks/editorStore';
 import { EventEditor, type EditTarget } from './EventEditor';
+import { RevisionPlanner } from './RevisionPlanner';
 
 type View = 'day' | 'week' | 'month' | 'agenda';
 const store = createStore<{ view: View; ref: string; layers: Layers }>({ view: 'week', ref: today(), layers: ALL_LAYERS });
@@ -29,6 +30,7 @@ export function CalendarPage() {
   const { view, ref, layers } = useStore(store, s => s);
   const set = (p: Partial<ReturnType<typeof store.get>>) => store.set(s => ({ ...s, ...p }));
   const [edit, setEdit] = useState<{ target: EditTarget; date: string; start?: string } | null>(null);
+  const [revision, setRevision] = useState(false);
   const d0 = today();
 
   const days = useMemo(() => {
@@ -158,6 +160,7 @@ export function CalendarPage() {
         <div><h1>Calendar</h1><p>Classes, tasks, exams and study blocks in one place. Double-click to add, drag to reschedule.</p></div>
         <div className="row wrap">
           <Segmented<View> label="Calendar view" value={view} onChange={v => set({ view: v })} options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'agenda', label: 'Agenda' }]} />
+          <Button icon="brain" onClick={() => setRevision(true)} title="Spread revision sessions before an exam">Plan revision</Button>
           <Button variant="accent" icon="wand" onClick={plan} title="Plan study time for tasks due this week">Plan my week</Button>
           <Button variant="primary" icon="plus" onClick={() => setEdit({ target: { kind: 'event', id: null }, date: view === 'day' ? ref : d0 })}>Add</Button>
         </div>
@@ -175,6 +178,7 @@ export function CalendarPage() {
         ))}
       </div>
       {body}
+      {revision && <RevisionPlanner onClose={() => setRevision(false)} onDone={d => { setRevision(false); set({ view: 'week', ref: d }); }} />}
       {edit && <EventEditor target={edit.target} defaults={{ date: edit.date, start: edit.start }} onClose={() => setEdit(null)} />}
     </div>
   );

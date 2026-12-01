@@ -32,6 +32,8 @@ export function normalizePrefs(raw: unknown): Prefs {
   if (!Array.isArray(p.customQuotes)) p.customQuotes = [];
   p.alerts = { ...d.alerts, ...(isObj(raw.alerts) ? raw.alerts : {}) } as Prefs['alerts'];
   if (!Array.isArray(p.themes)) p.themes = [];
+  p.backup = { ...d.backup, ...(isObj(raw.backup) ? raw.backup : {}) } as Prefs['backup'];
+  p.updates = { ...d.updates, ...(isObj(raw.updates) ? raw.updates : {}) } as Prefs['updates'];
   return p;
 }
 

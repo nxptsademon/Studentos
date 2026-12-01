@@ -16,6 +16,7 @@ import { CalendarPage } from '@/pages/calendar/CalendarPage';
 import { RemindersPage } from '@/pages/reminders/RemindersPage';
 import { AnalyticsPage } from '@/pages/analytics/AnalyticsPage';
 import { ProfilePage } from '@/pages/profile/ProfilePage';
+import { FilesPage } from '@/pages/files/FilesPage';
 import type { PageId } from './router';
 
 export interface PageDef { id: PageId; label: string; icon: IconName; group: 'plan' | 'study' | 'you' | 'system'; component: ComponentType }
@@ -29,6 +30,7 @@ export const PAGES: readonly PageDef[] = [
   { id: 'focus', label: 'Focus', icon: 'timer', group: 'study', component: FocusPage },
   { id: 'notes', label: 'Notes', icon: 'note', group: 'study', component: NotesPage },
   { id: 'flashcards', label: 'Flashcards', icon: 'layers', group: 'study', component: FlashcardsPage },
+  { id: 'files', label: 'Files', icon: 'folder', group: 'study', component: FilesPage },
   { id: 'reminders', label: 'Reminders', icon: 'bell', group: 'plan', component: RemindersPage },
   { id: 'analytics', label: 'Analytics', icon: 'chart', group: 'you', component: AnalyticsPage },
   { id: 'profile', label: 'Profile', icon: 'user', group: 'you', component: ProfilePage },
