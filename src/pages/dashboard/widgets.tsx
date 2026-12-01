@@ -6,9 +6,12 @@ import { attendancePct, bestStreak, classesOn, goalValue, grade, letter, minutes
 import { lessonsOn } from '@/core/timetable';
 import type { Task, Workspace } from '@/core/types';
 import { update, useWorkspace } from '@/state/workspace';
+import { navigate } from '@/app/router';
+import { changeStatus } from '@/pages/tasks/actions';
+import { openTaskEditor } from '@/pages/tasks/editorStore';
+import { lessonChip } from '@/core/tasks';
 import { Icon } from '@/ui/Icon';
 import { Badge, Card, EmptyState, ProgressBar } from '@/ui/kit';
-import { toast } from '@/ui/toast';
 import { QUOTES } from './quotes';
 
 const useWs = () => useWorkspace(w => w);
@@ -96,35 +99,23 @@ export function TasksWidget() {
   const d = today();
   const list = useMemo(() => openTasks(ws).sort(byDue).slice(0, 7), [ws]);
   const subject = (id: string) => ws.subjects.find(s => s.id === id);
-  const lessonLabel = (t: Task) => {
-    if (!t.lesson) return '';
-    const l = ws.timetable.lessons.find(x => x.id === t.lesson!.id);
-    return l ? `${weekdayName(t.lesson.date, 'short', ws.prefs.lang)} P${l.period}` : '';
-  };
-  const complete = (t: Task) => {
-    update('Complete task', w => {
-      const x = w.tasks.find(y => y.id === t.id);
-      if (x) { x.status = 'done'; x.progress = 100; x.completed = today(); }
-    });
-    toast('Task completed', { body: t.title, icon: 'check' });
-  };
   const open = openTasks(ws);
   return (
-    <Card title="Up next" icon="tasks" action={<Badge>{open.length} open</Badge>}>
+    <Card title="Up next" icon="tasks" action={<button type="button" className="card-link" onClick={() => navigate('tasks')}>{open.length} open · View all</button>}>
       {list.length === 0 ? <EmptyState icon="check" title="All caught up">No open tasks. Enjoy the free time.</EmptyState> : (
         <div className="list">
           {list.map(t => {
-            const s = subject(t.subject), ll = lessonLabel(t);
+            const s = subject(t.subject), ll = lessonChip(ws, t, ws.prefs.lang);
             return (
-              <div key={t.id} className="li">
-                <button type="button" className="check" role="checkbox" aria-checked={false} aria-label={`Complete ${t.title}`} onClick={() => complete(t)}>
+              <div key={t.id} className="li clickable" onClick={e => { if (!(e.target as HTMLElement).closest('.check')) openTaskEditor(t.id); }}>
+                <button type="button" className="check" role="checkbox" aria-checked={false} aria-label={`Complete ${t.title}`} onClick={() => changeStatus(t, 'done')}>
                   <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
                 </button>
                 <div style={{ flex: 1 }}>
                   <div className="t trunc">{t.title}</div>
                   <div className="s row" style={{ gap: 8 }}>
                     {s && <span className="row" style={{ gap: 5 }}><i className="dot" style={{ ['--c' as string]: s.color }} />{s.name}</span>}
-                    {ll && <span className="tag" title="Linked to a timetable lesson"><Icon name="cal" size="sm" />{ll}</span>}
+                    {ll && <span className="tag lesson-tag" title="Linked to a timetable lesson"><Icon name="table" size="sm" />{ll}</span>}
                     {t.checklist.length > 0 && <span className="faint">{t.checklist.filter(c => c.done).length}/{t.checklist.length}</span>}
                   </div>
                 </div>

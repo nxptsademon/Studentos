@@ -3,6 +3,7 @@ import { boot, useApp } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import { Spinner } from '@/ui/kit';
 import { Toaster } from '@/ui/Toaster';
+import { TaskEditorHost } from '@/pages/tasks/TaskEditor';
 import { toast } from '@/ui/toast';
 import { ErrorBoundary } from './ErrorBoundary';
 import { pageById } from './pages';
@@ -53,7 +54,7 @@ export function App() {
   // Respect the start page preference once, after loading.
   const startPage = prefs?.startPage;
   useEffect(() => {
-    if (status === 'ready' && (startPage === 'settings' || startPage === 'dashboard')) navigate(startPage);
+    if (status === 'ready' && (startPage === 'settings' || startPage === 'dashboard' || startPage === 'tasks')) navigate(startPage);
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (status === 'loading') {
@@ -74,6 +75,7 @@ export function App() {
   return (
     <ErrorBoundary title="StudentOS ran into a problem">
       <Shell />
+      <TaskEditorHost />
       <Toaster />
     </ErrorBoundary>
   );

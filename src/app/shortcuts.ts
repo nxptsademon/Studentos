@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { isTypingTarget, performUndo } from './actions';
+import { openTaskEditor } from '@/pages/tasks/editorStore';
 import { navigate } from './router';
 
 /**
  * Global keyboard shortcuts.
  *  - Ctrl+Z: undo the last workspace change (native text undo still works inside fields).
+ *  - Ctrl+N: new task.
  *  - Ctrl+, : open Settings.
  */
 export function useGlobalShortcuts(): void {
@@ -15,6 +17,7 @@ export function useGlobalShortcuts(): void {
       const k = e.key.toLowerCase();
       if (k === 'z' && !e.shiftKey && !isTypingTarget(e.target)) { e.preventDefault(); performUndo(); }
       else if (e.key === ',') { e.preventDefault(); navigate('settings'); }
+      else if (k === 'n' && !e.shiftKey && !document.querySelector('.modal')) { e.preventDefault(); openTaskEditor(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

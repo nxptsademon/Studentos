@@ -37,7 +37,7 @@ export function Sidebar() {
             <button key={p.id} type="button" className="nav-item" aria-current={page === p.id ? 'page' : undefined}
               onClick={() => navigate(p.id)} title={collapsed ? p.label : undefined}>
               <Icon name={p.icon} /><span>{p.label}</span>
-              {p.id === 'dashboard' && dueToday > 0 && <em className="count" aria-label={`${dueToday} due`}>{dueToday}</em>}
+              {p.id === 'tasks' && dueToday > 0 && <em className="count" aria-label={`${dueToday} due`}>{dueToday}</em>}
             </button>
           ))}
         </div>

@@ -252,3 +252,68 @@ input[type='range'] { accent-color: var(--acc); }
 .input { height: var(--control); padding: 0 11px; border-radius: var(--radius-2); border: 1px solid var(--line); background: var(--panel); outline: none; font-size: 13.5px; min-width: 180px; }
 .input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
 select.input { padding-right: 28px; }
+
+/* ---------- modal & forms ---------- */
+.modal-back { position: fixed; inset: 0; z-index: 150; background: rgba(10, 10, 12, 0.42); display: grid; place-items: center; padding: 24px; animation: fadein 0.15s ease; }
+:root.dark .modal-back { background: rgba(0, 0, 0, 0.6); }
+@keyframes fadein { from { opacity: 0; } }
+.modal { width: min(520px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow-2); animation: pop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+.modal.wide { width: min(780px, 100%); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; }
+.modal-head h2 { font-size: 16px; }
+.modal-body { padding: 4px 18px 16px; overflow-y: auto; }
+.modal-foot { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.btn.danger-solid { background: var(--bad); border-color: var(--bad); color: #fff; }
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1 / -1; }
+.field-label { font-size: 12.5px; font-weight: 550; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.field-hint { font-size: 11.5px; color: var(--ink-3); }
+.field .input, .field select.input, .field textarea.input { width: 100%; min-width: 0; }
+textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vertical; line-height: 1.5; }
+.input[readonly] { background: var(--panel-2); color: var(--ink-2); }
+.input:invalid:not(:placeholder-shown) { border-color: var(--bad); }
+.notice { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: var(--radius-2); background: var(--acc-soft); border: 1px solid var(--acc-line); font-size: 12.5px; color: var(--ink); }
+.notice .icon { color: var(--acc); margin-top: 1px; }
+.items { display: flex; flex-direction: column; gap: 4px; }
+.item-row { display: flex; align-items: center; gap: 8px; }
+.item-row .input { flex: 1; height: 30px; }
+.item-row.done .input { text-decoration: line-through; color: var(--ink-3); }
+.colors { display: flex; gap: 6px; flex-wrap: wrap; }
+.colors button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--panel); background: var(--c); box-shadow: 0 0 0 1px var(--line); padding: 0; }
+.colors button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--ink); }
+.colors button.none { background: repeating-linear-gradient(45deg, var(--panel-2), var(--panel-2) 3px, var(--panel-3) 3px, var(--panel-3) 6px); }
+
+/* ---------- tasks ---------- */
+.toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.toolbar .input { min-width: 0; width: auto; }
+.searchbox { display: flex; align-items: center; gap: 0; position: relative; flex: 1 1 220px; max-width: 320px; }
+.searchbox .icon { position: absolute; left: 10px; color: var(--ink-3); pointer-events: none; }
+.searchbox .input { width: 100%; padding-left: 32px; }
+.tlist { padding: 0; overflow: hidden; }
+.trow { display: grid; grid-template-columns: auto minmax(0, 1fr) 90px 44px 64px auto; align-items: center; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--line); cursor: default; }
+.trow:last-child { border-bottom: 0; }
+.trow:hover { background: var(--panel-2); }
+.trow .t { font-weight: 550; }
+.trow.done .t { text-decoration: line-through; color: var(--ink-3); }
+.trow .meta, .kcard .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); margin-top: 3px; flex-wrap: wrap; }
+.trow-prog .bar { margin-top: 4px; }
+.lesson-tag { background: var(--acc-soft); color: var(--acc); }
+@media (max-width: 1100px) { .trow { grid-template-columns: auto minmax(0, 1fr) 64px auto; } .trow-prog, .trow-est { display: none; } }
+.kanban { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: var(--gap); align-items: start; overflow-x: auto; }
+.kcol { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; transition: background 0.12s, border-color 0.12s; }
+.kcol.over, .tcal-d.over { background: var(--acc-soft); border-color: var(--acc); }
+.kcol-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; padding: 2px 4px 4px; }
+.kcol-empty { border: 1px dashed var(--line-2); border-radius: var(--radius-2); padding: 18px; text-align: center; color: var(--ink-3); font-size: 12.5px; }
+.kcard { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: var(--radius-2); padding: 10px 11px; display: flex; flex-direction: column; gap: 7px; cursor: grab; box-shadow: var(--shadow); }
+.kcard:hover { border-color: var(--line-2); }
+.kcard .t { font-weight: 550; font-size: 13.5px; line-height: 1.35; }
+.kcard.done .t { text-decoration: line-through; color: var(--ink-3); }
+.tcal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.tcal-h { font-size: 11.5px; color: var(--ink-3); font-weight: 550; padding: 0 4px; }
+.tcal-d { min-height: 112px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-2); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.tcal-d.today { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+.tcal-d.past { background: var(--panel-2); }
+.tcal-n { font: 600 12px var(--mono); color: var(--ink-2); padding: 0 2px 2px; }
+.tchip { display: flex; align-items: center; gap: 6px; text-align: left; border: 0; border-left: 3px solid var(--c); background: var(--panel-2); border-radius: 5px; padding: 3px 6px; font-size: 12px; font-weight: 500; cursor: grab; }
+.tchip.done { opacity: 0.55; text-decoration: line-through; }
