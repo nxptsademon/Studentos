@@ -104,7 +104,7 @@ export function writeXlsx(sheets: SheetSpec[]): Uint8Array {
 
 /** Parse CSV/TSV/semicolon text into rows (quoted fields supported). */
 export function csvRows(input: string): Cell[][] {
-  const text = input.replace(/^﻿/, '');
+  const text = input.replace(/^\uFEFF/, '');
   const rows: Cell[][] = [];
   let row: Cell[] = [], f = '', q = false;
   for (let i = 0; i < text.length; i++) {
