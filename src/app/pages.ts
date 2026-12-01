@@ -13,12 +13,14 @@ import { SchoolPage } from '@/pages/school/SchoolPage';
 import { FocusPage } from '@/pages/focus/FocusPage';
 import { NotesPage } from '@/pages/notes/NotesPage';
 import { FlashcardsPage } from '@/pages/flashcards/FlashcardsPage';
+import { CalendarPage } from '@/pages/calendar/CalendarPage';
 import type { PageId } from './router';
 
 export interface PageDef { id: PageId; label: string; icon: IconName; group: 'main' | 'system'; component: ComponentType }
 
 export const PAGES: readonly PageDef[] = [
   { id: 'dashboard', label: 'Dashboard', icon: 'home', group: 'main', component: DashboardPage },
+  { id: 'calendar', label: 'Calendar', icon: 'cal', group: 'main', component: CalendarPage },
   { id: 'tasks', label: 'Tasks', icon: 'tasks', group: 'main', component: TasksPage },
   { id: 'timetable', label: 'Timetable', icon: 'table', group: 'main', component: TimetablePage },
   { id: 'subjects', label: 'Subjects', icon: 'book', group: 'main', component: SubjectsPage },

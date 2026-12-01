@@ -39,6 +39,7 @@ The installer is per-user, so it needs no admin rights. It uses the WebView2 run
 | **Desktop shell** | A frameless window with a custom Windows title bar (drag region, minimise/maximise/close). The window remembers its size and position, and only one copy runs at a time. A Segoe UI Variable–based design follows the Windows light or dark mode. |
 | **Offline storage** | Your data is a single workspace file in `%APPDATA%\app.studentos.desktop`. Saves are atomic (temp file, then fsync, then rename) with an automatic backup copy. It loads the backup if the main file is ever damaged. You can export and import backups, including backups from the web app. |
 | **Dashboard** | 13 widgets: greeting and stats, schedule, up-next tasks, next class, deadlines, subjects, streak, weekly focus, goals, quick note, calendar, flashcards and quote. You can drag to reorder, resize, pin, remove, add, keep several dashboards (e.g. *Home* and *Exam mode*) and lock the layout. |
+| **Calendar & planner** | Day, week, month and agenda views of classes, tasks, exams/events and study blocks; layer toggles; double-click to add, drag to reschedule; **Plan my week** places study blocks for upcoming tasks around your classes. |
 | **Tasks** | List, Kanban board (drag between columns) and two-week calendar (drag to reschedule). Search, filters and six sort orders, including *smart sort*. A full editor with checklist, subtasks, repeat, colour, archive and safe delete. |
 | **Task ↔ class linking** | Link a task to a specific lesson (subject, day and period). It then appears on that class in the timetable, in the task manager and in the subject's workspace. If you move the lesson, its tasks move with it. |
 | **Timetable** | A weekly grid by bell period with A/B weeks, an optional weekend and highlighting of today and the current class. Includes a lesson editor, a bell-times editor, *+ Task* on every class, and safe lesson deletion (keep, move or delete linked tasks). |
@@ -152,10 +153,10 @@ CI also runs the web app's end-to-end Playwright suite.
 
 ## Roadmap
 
-Ported so far: dashboard, tasks, timetable with XLSX import, subjects, focus timer, notes, flashcards, school sync, settings and personalization, undo.
+Ported so far: dashboard, tasks, timetable with XLSX import, calendar & planner, subjects, focus timer, notes, flashcards, school sync, settings and personalization, undo.
 
 Next, in order:
-1. Calendar and planner (time blocking, linked to tasks and lessons)
+1. ~~Calendar and planner (time blocking, linked to tasks and lessons)~~ (done in 0.4.0)
 2. ~~Focus timer with native Windows notifications~~ (done in 0.3.0)
 3. ~~Notes (Markdown + LaTeX) and flashcards (spaced repetition)~~ (done in 0.3.0)
 4. Reminders, analytics, activities and profile
