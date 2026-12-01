@@ -14,7 +14,7 @@ function tex(src: string, display: boolean): string {
 
 function inline(s: string): string {
   const slots: string[] = [];
-  const keep = (html: string) => { slots.push(html); return `\u0000${slots.length - 1}\u0000`; };
+  const keep = (html: string) => { slots.push(html); return `\uE000${slots.length - 1}\uE001`; };
   s = s.replace(/`([^`]+)`/g, (_, c: string) => keep(`<code>${c}</code>`));
   s = s.replace(/\$([^$\n]+?)\$/g, (_, m: string) => keep(tex(m, false)));
   s = s.replace(/!\[([^\]]*)\]\(((?:data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+)|https:\/\/[^)\s]+)\)/g, (_, alt: string, src: string) => keep(`<img alt="${alt}" src="${src}">`))
@@ -23,7 +23,7 @@ function inline(s: string): string {
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
     .replace(/~~([^~]+)~~/g, '<del>$1</del>')
     .replace(/==([^=]+)==/g, '<mark>$1</mark>');
-  return s.replace(/\u0000(\d+)\u0000/g, (_, i: string) => slots[Number(i)] ?? '');
+  return s.replace(/\uE000(\d+)\uE001/g, (_, i: string) => slots[Number(i)] ?? '');
 }
 
 export function renderMarkdown(src: string, opts: { interactive?: boolean } = {}): string {
