@@ -3,3 +3,8 @@ test-results/
 .DS_Store
 *.log
 .env
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+coverage/
+*.tsbuildinfo

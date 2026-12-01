@@ -1,0 +1,80 @@
+import { useEffect } from 'react';
+import { boot, useApp } from '@/state/workspace';
+import { Icon } from '@/ui/Icon';
+import { Spinner } from '@/ui/kit';
+import { Toaster } from '@/ui/Toaster';
+import { toast } from '@/ui/toast';
+import { ErrorBoundary } from './ErrorBoundary';
+import { pageById } from './pages';
+import { navigate, useRoute } from './router';
+import { useGlobalShortcuts } from './shortcuts';
+import { Sidebar } from './Sidebar';
+import { useApplyTheme } from './theme';
+import { TitleBar } from './TitleBar';
+
+let welcomed = false;
+
+function Shell() {
+  const { page } = useRoute();
+  const def = pageById(page);
+  const Page = def.component;
+  const collapsed = useApp(s => s.ws!.prefs.nav.collapsed);
+  return (
+    <div className="shell">
+      <TitleBar title={def.label} />
+      <div className={`body${collapsed ? ' collapsed' : ''}`}>
+        <Sidebar />
+        <main className="content" id="main">
+          <ErrorBoundary resetKey={page}>
+            <Page key={page} />
+          </ErrorBoundary>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export function App() {
+  const status = useApp(s => s.status);
+  const error = useApp(s => s.error);
+  const prefs = useApp(s => s.ws?.prefs);
+  const firstRun = useApp(s => s.firstRun);
+  useApplyTheme(prefs);
+  useGlobalShortcuts();
+
+  useEffect(() => {
+    if (status !== 'ready') return;
+    if (firstRun && !welcomed) {
+      welcomed = true;
+      toast('Welcome to StudentOS', { body: 'Sample data is loaded so you can explore. Replace it any time in Settings → Data.', icon: 'spark', ttl: 7000 });
+    }
+  }, [status, firstRun]);
+
+  // Respect the start page preference once, after loading.
+  const startPage = prefs?.startPage;
+  useEffect(() => {
+    if (status === 'ready' && (startPage === 'settings' || startPage === 'dashboard')) navigate(startPage);
+  }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (status === 'loading') {
+    return <div className="center-screen"><div className="boot"><Spinner label="Opening your workspace" /><span className="small">Opening your workspace…</span></div></div>;
+  }
+  if (status === 'error') {
+    return (
+      <div className="center-screen">
+        <div className="fatal card" role="alert">
+          <div className="row"><Icon name="info" /><h2>StudentOS couldn’t open your workspace</h2></div>
+          <p className="muted">Your file has not been changed. A backup copy is kept next to it as <span className="mono">workspace.backup.json</span>.</p>
+          <pre>{error}</pre>
+          <div className="row"><button type="button" className="btn primary" onClick={() => void boot()}>Try again</button></div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <ErrorBoundary title="StudentOS ran into a problem">
+      <Shell />
+      <Toaster />
+    </ErrorBoundary>
+  );
+}

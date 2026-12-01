@@ -1,0 +1,18 @@
+/**
+ * Page registry. Only pages that are fully implemented are listed here, so the
+ * sidebar never shows placeholders. New pages are added as they are ported.
+ */
+import type { ComponentType } from 'react';
+import type { IconName } from '@/ui/icons';
+import { DashboardPage } from '@/pages/dashboard/DashboardPage';
+import { SettingsPage } from '@/pages/settings/SettingsPage';
+import type { PageId } from './router';
+
+export interface PageDef { id: PageId; label: string; icon: IconName; group: 'main' | 'system'; component: ComponentType }
+
+export const PAGES: readonly PageDef[] = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'home', group: 'main', component: DashboardPage },
+  { id: 'settings', label: 'Settings', icon: 'gear', group: 'system', component: SettingsPage }
+];
+
+export const pageById = (id: PageId): PageDef => PAGES.find(p => p.id === id) ?? PAGES[0]!;

@@ -1,0 +1,13 @@
+/** In-memory navigation. A desktop app has no URL bar, so routes are plain page ids. */
+import { createStore, useStore } from '@/state/createStore';
+
+export type PageId = 'dashboard' | 'settings';
+
+const store = createStore<{ page: PageId; section?: string }>({ page: 'dashboard' });
+
+export function navigate(page: PageId, section?: string): void {
+  store.set({ page, section });
+  document.querySelector('.content')?.scrollTo({ top: 0 });
+}
+export const useRoute = () => useStore(store, s => s);
+export const currentPage = () => store.get().page;

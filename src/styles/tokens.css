@@ -1,0 +1,91 @@
+/*
+ * StudentOS design tokens.
+ * Theme, accent, density, radius and font are applied at runtime by `app/theme.ts`
+ * through root classes and custom properties, so components only read variables.
+ */
+:root {
+  --bg: #f3f3f4;
+  --panel: #ffffff;
+  --panel-2: #f4f4f5;
+  --panel-3: #e9e9ec;
+  --line: #e4e4e7;
+  --line-2: #d4d4d8;
+  --ink: #0b0b0d;
+  --ink-2: #52525b;
+  --ink-3: #a1a1aa;
+  --acc: #ff5b14;
+  --acc-ink: #ffffff;
+  --acc-soft: color-mix(in srgb, var(--acc) 12%, transparent);
+  --acc-line: color-mix(in srgb, var(--acc) 35%, transparent);
+  --ok: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+  --info: #2563eb;
+
+  --chrome: #ececee;            /* title bar + sidebar surface */
+  --chrome-hover: rgba(0, 0, 0, 0.05);
+
+  --radius: 12px;
+  --radius-2: 9px;
+  --radius-3: 7px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-2: 0 16px 48px -16px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', ui-monospace, monospace;
+  --fs: 14px;
+
+  /* density */
+  --gap: 14px;
+  --pad: 18px;
+  --row: 40px;
+  --control: 34px;
+
+  --titlebar: 40px;
+  --sidebar-w: 248px;
+
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #0f0f11;
+  --panel: #17171a;
+  --panel-2: #1d1d21;
+  --panel-3: #26262b;
+  --line: #2a2a30;
+  --line-2: #3a3a41;
+  --ink: #f5f5f6;
+  --ink-2: #a1a1aa;
+  --ink-3: #6b6b74;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --info: #60a5fa;
+  --chrome: #0b0b0d;
+  --chrome-hover: rgba(255, 255, 255, 0.06);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.02);
+  --shadow-2: 0 24px 60px -16px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  color-scheme: dark;
+}
+
+:root.dark.amoled {
+  --bg: #000;
+  --panel: #050505;
+  --panel-2: #0c0c0d;
+  --panel-3: #161618;
+  --line: #1d1d20;
+  --line-2: #2b2b30;
+  --chrome: #000;
+}
+
+:root.density-compact { --gap: 10px; --pad: 14px; --row: 34px; --control: 30px; }
+:root.density-spacious { --gap: 18px; --pad: 22px; --row: 46px; --control: 38px; }
+
+:root.contrast { --line: #8a8a93; --ink-2: #27272a; }
+:root.dark.contrast { --line: #a1a1aa; --ink-2: #e4e4e7; }
+
+:root.calm *, :root.calm *::before, :root.calm *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
