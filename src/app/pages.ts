@@ -12,6 +12,7 @@ import { SubjectsPage } from '@/pages/subjects/SubjectsPage';
 import { SchoolPage } from '@/pages/school/SchoolPage';
 import { FocusPage } from '@/pages/focus/FocusPage';
 import { NotesPage } from '@/pages/notes/NotesPage';
+import { FlashcardsPage } from '@/pages/flashcards/FlashcardsPage';
 import type { PageId } from './router';
 
 export interface PageDef { id: PageId; label: string; icon: IconName; group: 'main' | 'system'; component: ComponentType }
@@ -23,6 +24,7 @@ export const PAGES: readonly PageDef[] = [
   { id: 'subjects', label: 'Subjects', icon: 'book', group: 'main', component: SubjectsPage },
   { id: 'focus', label: 'Focus', icon: 'timer', group: 'main', component: FocusPage },
   { id: 'notes', label: 'Notes', icon: 'note', group: 'main', component: NotesPage },
+  { id: 'flashcards', label: 'Flashcards', icon: 'layers', group: 'main', component: FlashcardsPage },
   { id: 'school', label: 'School sync', icon: 'school', group: 'system', component: SchoolPage },
   { id: 'settings', label: 'Settings', icon: 'gear', group: 'system', component: SettingsPage }
 ];

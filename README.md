@@ -45,6 +45,7 @@ The installer is per-user, so it needs no admin rights. It uses the WebView2 run
 | **XLSX import** | A strict template you can download. Validation lists errors row by row, and nothing is imported unless the whole file is valid. It detects duplicates and clashes, shows a preview (New, Already there, Clash, School lesson), and the whole import is one undo step. The XLSX reader and writer are built in, with no third-party library. |
 | **Focus** | Pomodoro, custom, countdown and stopwatch; keeps running on every page (title-bar pill) and across restarts; Windows notifications; fullscreen focus mode; session history; generated ambient sound. |
 | **Notes** | Markdown with live preview, LaTeX (KaTeX, offline), tables, interactive checklists, code blocks and images; folders, subjects, tags, pins and favourites. |
+| **Flashcards** | Decks with Markdown/LaTeX cards; SM-2 spaced repetition, flip-through, multiple choice, written answers (typo-tolerant), quiz and timed modes; accuracy, retention, mastered and difficult cards; review history. |
 | **Subjects** | A workspace for each subject: overview, assignments, weighted grades, attendance, classes, resources (https only), study time and exams. |
 | **School sync** | A provider-based integration layer. **ManageBac** (calendar feed), **OneRoster** (PowerSchool, Infinite Campus, Skyward, Clever, ClassLink…), **iCal** (Canvas, Moodle, Blackboard, Brightspace, Schoology, Google Classroom, Teams) and a demo school. You see a preview first, each synced field is owned by one source, and school data is read-only. Anything the school doesn't provide stays editable for manual entry. |
 | **Personalization** | Theme (system, light, dark, AMOLED), accent colour, density, card style, font, text size, corner radius, motion and contrast. You can reorder and hide sidebar pages, set the sidebar width and choose the start page. |
@@ -151,12 +152,12 @@ CI also runs the web app's end-to-end Playwright suite.
 
 ## Roadmap
 
-Ported so far: dashboard, tasks, timetable with XLSX import, subjects, focus timer, notes, school sync, settings and personalization, undo.
+Ported so far: dashboard, tasks, timetable with XLSX import, subjects, focus timer, notes, flashcards, school sync, settings and personalization, undo.
 
 Next, in order:
 1. Calendar and planner (time blocking, linked to tasks and lessons)
 2. ~~Focus timer with native Windows notifications~~ (done in 0.3.0)
-3. ~~Notes (Markdown + LaTeX)~~ (done in 0.3.0) and flashcards (spaced repetition)
+3. ~~Notes (Markdown + LaTeX) and flashcards (spaced repetition)~~ (done in 0.3.0)
 4. Reminders, analytics, activities and profile
 5. Theme presets and custom theme export/import; widget resizing by dragging
 6. Native save/open dialogs and automatic daily backups
