@@ -6,20 +6,21 @@ Thanks for helping improve StudentOS!
 
 ```bash
 npm install
-npx playwright install chromium
-npm start        # http://localhost:8080
-npm test         # end-to-end tests
+npm run dev            # UI in the browser (http://localhost:1420)
+npm run desktop:dev    # full desktop app (needs Rust + Tauri prerequisites)
+npm run check          # typecheck + lint + tests — run before every commit
 ```
 
 ## Guidelines
 
-- **No build step, no runtime dependencies.** The app is plain HTML, CSS and JavaScript in `app/`. Keep it that way so it can be deployed as static files.
-- **Escape everything.** Any user or imported value must go through `esc()` (or `textContent`) before it reaches HTML. Links must be `https://`.
-- **Save through `Store.save(key)`.** That is what persists, syncs and records undo history. Wrap automated bulk changes (like imports) in `Undo.suspend()` when they should not be undoable.
-- **New pages** register `V.<route> = { title, render(), mount? }`, add an entry to `NAV` in `app.js`, and use `data-act` actions in `A`.
-- **New school systems** are a single provider — see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
-- **Test it.** Add or update a test in `tests/e2e.test.mjs` for behaviour you change, and check light, dark and a 390 px wide screen.
+- **Keep the layers clean.** Put domain rules in `src/core` (pure TypeScript with tests), not in components. Only `src/platform` talks to Tauri. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- **Change data through `update(label, recipe)`.** A label makes the change undoable. Use a short, human label such as `Add lesson`, because it is shown in the Undo button and toast. Pass `null` only for continuous typing.
+- **Never overwrite school data.** Respect `subject.sync.own`, `task.ext` and `school:` lessons. Undo already protects them, so your code must too.
+- **No placeholder pages.** Add a page to `src/app/pages.ts` only once it is complete, with loading, empty and error states.
+- **Treat imported data as text.** Render it as text, never as HTML. Links must be `https://`.
+- **New school systems** are a single provider. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+- **Test it.** Add a Vitest test next to the code you change, and check light mode, dark mode and a narrow window.
 
 ## Commit messages
 
-Use the imperative mood and a short summary line, e.g. `Add week A/B toggle to timetable export`.
+Write the summary line in the imperative mood and keep it short, e.g. `Add week A/B toggle to timetable export`.

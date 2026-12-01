@@ -2,6 +2,21 @@
 
 All notable changes to StudentOS are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] — StudentOS for Windows (desktop rewrite)
+
+### Added
+- **Desktop app:** Tauri 2 shell with a frameless window and custom Windows title bar, single instance, remembered window state, NSIS installer and portable exe (`StudentOS-Setup.exe`, `StudentOS.exe`), built on GitHub Actions and attached to releases on `v*` tags.
+- **Offline storage:** atomic workspace file with automatic backup, schema versioning and validation; backup export/import including web-app backups.
+- **React + TypeScript (strict) UI** with a typed domain core, design tokens, accessible dialogs, toasts, loading, empty and error states.
+- **Dashboard** with 13 customizable widgets and multiple dashboards.
+- **Tasks** (list, board, calendar) with linking to specific timetable lessons.
+- **Timetable** with A/B weeks, lesson and bell-time editors, and strict XLSX import with preview.
+- **Subjects** workspaces with assignments, grades, attendance, classes and resources.
+- **School sync** with a provider registry: ManageBac, OneRoster, iCal and a demo school.
+- **Personalization:** theme, accent, density, card style, font, text size, radius, motion, contrast, sidebar order/visibility/width, start page.
+- **Undo** (`Ctrl+Z` and title-bar button) that never overwrites school-synced data.
+- Vitest unit/component tests, ESLint and TypeScript checks in CI.
+
 ## [1.0.0] — 2026-11-30
 
 ### Added

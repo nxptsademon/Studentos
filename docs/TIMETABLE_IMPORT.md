@@ -45,4 +45,4 @@ Each valid lesson is compared with the current timetable:
 
 ## After import
 
-Lessons appear in the timetable, calendar, planner and subject pages immediately, are saved locally and sync to the cloud when available. The whole import is one undo step (`Ctrl+Z`). **… → Export my timetable** writes the current timetable in the same format for a round trip.
+Lessons appear in the timetable, the subject workspaces and the dashboard immediately and are saved to your workspace file. The whole import is one undo step (`Ctrl+Z`). **Timetable options (…) → Export .xlsx** writes the current timetable in the same format for a round trip.

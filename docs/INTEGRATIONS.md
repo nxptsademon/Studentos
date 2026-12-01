@@ -6,36 +6,40 @@ StudentOS imports subjects, teachers, rooms, class times, grades, assignments, e
 
 | Provider | Kind | Systems | Provides |
 |---|---|---|---|
+| ManageBac | file (.ics calendar feed) | ManageBac (IB PYP, MYP, DP, CP) | course name & code, room, class times, tasks, assessments/exams, term |
 | OneRoster export | file (CSV or ZIP) | PowerSchool, Infinite Campus, Skyward, Clever, ClassLink, Aeries, Synergy, Canvas/Schoology OneRoster exports | course name & code, teacher & email, room, grades, assignments, term |
 | Calendar feed (.ics) | file | Canvas, Moodle, Blackboard, Brightspace, Schoology, Google Classroom, Outlook/Teams | course name & code, room, class times, assignments, exams, term |
 | Demo school | sandbox | — | everything except credits and attendance (to demonstrate missing data) |
-| Canvas, Google Classroom, PowerSchool, Moodle (live) | connector | — | registered, shown as *not available yet* until a connector exists |
 
-## Provider contract
+Only providers that work are listed in the app — there are no placeholder entries.
 
-```js
-Providers.register({
-  id: 'my-system',
-  name: 'My School System',
-  kind: 'file' | 'connector' | 'sandbox',
-  icon: 'school', tagline: '…', guide: 'How to get the export…',
-  systems: ['Platform A', 'Platform B'],
-  provides: ['name', 'code', 'teacher', 'grades', …],   // what this source can carry
-  accept: '.csv,.zip', multiple: true,                   // file providers only
-  available: () => true,                                  // can it run in this view?
-  async read(input) { return /* SchoolData */; }
-});
+## Provider contract (`src/integrations/types.ts`)
+
+```ts
+export interface Provider {
+  id: string;                       // 'managebac'
+  name: string;                     // 'ManageBac'
+  kind: 'file' | 'sandbox' | 'connector';
+  icon: IconName;
+  tagline: string;
+  systems: string[];                // platforms that produce this source
+  provides: (SubjectField | 'term')[];
+  guide: string[];                  // step-by-step export instructions shown before choosing files
+  accept?: string; multiple?: boolean;
+  available(): boolean;
+  read(files: File[], ctx: { profileEmail: string; today: string }): Promise<SchoolData>;
+}
 ```
 
-`read()` receives `File[]` for file providers, nothing for sandboxes, and a connector handle for connector providers.
+Register it in `src/integrations/registry.ts`. That is the only change needed — the gallery, guide, preview, ownership, re-sync and disconnect all work automatically.
 
 ### SchoolData (v1)
 
-```js
+```ts
 {
-  institution?: string,
-  student?: { name, email },
-  term?: { name, start: 'YYYY-MM-DD', end: 'YYYY-MM-DD' },
+  institution?: string | null,
+  student?: { name, email } | null,
+  term?: { name, start: 'YYYY-MM-DD', end: 'YYYY-MM-DD' } | null,
   courses: [{
     extId,                          // stable id in the source system
     name, code?, teacher?, email?, room?, credits?, description?,
@@ -46,13 +50,13 @@ Providers.register({
     exams?:       [{ extId, title, date, start?, end?, location? }]
   }],
   unassigned?: { assignments: [], exams: [] },
-  notes?: [string]
+  notes?: string[]
 }
 ```
 
-**A field that is `undefined` or `null` means “not provided”, never “empty”.** That distinction drives the whole manual-entry model.
+**A field that is `undefined` or `null` means “not provided”, never “empty”.** That distinction drives the whole manual-entry model: the preview lists provided vs. missing fields per course, and the subject workspace tells the student which fields to fill in.
 
-## Sync engine rules (`js/integrations/core.js`)
+## Sync engine rules (`src/integrations/engine.ts`)
 
 1. **Preview first.** `buildPlan()` matches each course to an existing subject by link, then course code, then name. The user can create, merge or skip each course before anything changes.
 2. **Field ownership.** Each synced field records its owning connection in `subject.sync.own[field]`. The first connection to supply a field owns it; others never overwrite it.
@@ -64,6 +68,6 @@ Providers.register({
 
 ## Adding a live API provider
 
-1. Make the data reachable: inside Claude, declare the system’s connector in the page’s capabilities and call its tools with `claude.use('mcp')`.
-2. Register a provider with `kind: 'connector'`, `available()` returning `true` when the connector is reachable, and `read()` mapping the API responses to `SchoolData`.
+1. Make the data reachable from the desktop app (for example a Rust command that calls the school system's official API with the student's token, stored with the OS credential store).
+2. Register a provider with `kind: 'connector'`, `available()` returning `true` once it is configured, and `read()` mapping the API responses to `SchoolData`.
 3. Nothing else changes: preview, ownership, locking, re-sync and disconnect work automatically.
