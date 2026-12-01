@@ -369,3 +369,7 @@ textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vert
 .lockic { color: var(--acc); display: inline-flex; vertical-align: -2px; margin-left: 4px; }
 .big-num { font: 600 30px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .li.plain { background: none; border-left: 0; border-right: 0; border-top: 0; width: calc(100% + 12px); font: inherit; color: inherit; }
+.navlist { display: flex; flex-direction: column; gap: 2px; min-width: 300px; }
+.navlist-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; font-size: 13px; }
+.navlist-row:hover { background: var(--panel-2); }
+.btn.rot90 .icon { transform: rotate(90deg); }

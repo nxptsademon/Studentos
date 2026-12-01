@@ -4,7 +4,7 @@ import { level, xp } from '@/core/stats';
 import { update, useApp, useWorkspace } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import { ProgressBar } from '@/ui/kit';
-import { PAGES } from './pages';
+import { visiblePages } from './navOrder';
 import { navigate, useRoute } from './router';
 
 function SaveIndicator() {
@@ -33,7 +33,7 @@ export function Sidebar() {
       {groups.map(g => (
         <div key={g.id}>
           <div className="nav-label">{g.label}</div>
-          {PAGES.filter(p => p.group === g.id).map(p => (
+          {visiblePages(ws.prefs.nav).filter(p => p.group === g.id).map(p => (
             <button key={p.id} type="button" className="nav-item" aria-current={page === p.id ? 'page' : undefined}
               onClick={() => navigate(p.id)} title={collapsed ? p.label : undefined}>
               <Icon name={p.icon} /><span>{p.label}</span>

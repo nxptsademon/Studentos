@@ -67,7 +67,12 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build StudentOS (Tauri)
-        run: npx tauri build --ci
+        shell: pwsh
+        # The bundler downloads NSIS on first use; retry once if that download is flaky.
+        run: |
+          npx tauri build --ci
+          if ($LASTEXITCODE -ne 0) { Write-Host 'Build failed, retrying once…'; npx tauri build --ci }
+          exit $LASTEXITCODE
       - name: Collect StudentOS.exe and StudentOS-Setup.exe
         shell: pwsh
         run: |

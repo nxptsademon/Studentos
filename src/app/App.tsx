@@ -6,8 +6,8 @@ import { Toaster } from '@/ui/Toaster';
 import { TaskEditorHost } from '@/pages/tasks/TaskEditor';
 import { toast } from '@/ui/toast';
 import { ErrorBoundary } from './ErrorBoundary';
-import { pageById } from './pages';
-import { navigate, useRoute } from './router';
+import { pageById, PAGES } from './pages';
+import { navigate, useRoute, type PageId } from './router';
 import { useGlobalShortcuts } from './shortcuts';
 import { Sidebar } from './Sidebar';
 import { useApplyTheme } from './theme';
@@ -54,7 +54,7 @@ export function App() {
   // Respect the start page preference once, after loading.
   const startPage = prefs?.startPage;
   useEffect(() => {
-    if (status === 'ready' && (startPage === 'settings' || startPage === 'dashboard' || startPage === 'tasks' || startPage === 'timetable' || startPage === 'subjects')) navigate(startPage);
+    if (status === 'ready' && startPage && PAGES.some(p => p.id === startPage)) navigate(startPage as PageId);
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (status === 'loading') {

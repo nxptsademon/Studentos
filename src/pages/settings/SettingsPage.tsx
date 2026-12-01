@@ -6,6 +6,7 @@ import type { CardStyle, Density, Prefs, ThemeMode } from '@/core/types';
 import { fromLegacyBackup, normalizeWorkspace, WorkspaceError } from '@/core/workspace';
 import { navigate, useRoute } from '@/app/router';
 import { FONT_OPTIONS } from '@/app/theme';
+import { movePage, orderedPages } from '@/app/navOrder';
 import { flush, replaceWorkspace, update, useApp, useWorkspace } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import type { IconName } from '@/ui/icons';
@@ -96,6 +97,25 @@ function DashboardPrefs({ p }: { p: Prefs }) {
       </Pref>
       <Pref title="Collapsed sidebar" sub="Show icons only.">
         <Switch label="Collapsed sidebar" checked={p.nav.collapsed} onChange={v => setPref('Toggle sidebar', x => { x.nav.collapsed = v; })} />
+      </Pref>
+      <div className="pref" style={{ alignItems: 'flex-start' }}>
+        <div><div className="t">Sidebar pages</div><div className="s">Reorder or hide pages. Settings always stays available.</div></div>
+        <div className="navlist">
+          {orderedPages(p.nav).map((pg, i, all) => (
+            <div key={pg.id} className="navlist-row">
+              <Icon name={pg.icon} size="sm" /><span style={{ flex: 1 }}>{pg.label}</span>
+              <Button size="sm" variant="ghost" iconOnly icon="left" className="rot90" title={`Move ${pg.label} up`} disabled={i === 0} onClick={() => setPref('Reorder sidebar', x => { x.nav.order = movePage(x.nav, pg.id, -1); })} />
+              <Button size="sm" variant="ghost" iconOnly icon="right" className="rot90" title={`Move ${pg.label} down`} disabled={i === all.length - 1} onClick={() => setPref('Reorder sidebar', x => { x.nav.order = movePage(x.nav, pg.id, 1); })} />
+              <Switch label={`Show ${pg.label}`} checked={pg.id === 'settings' || !p.nav.hidden.includes(pg.id)}
+                onChange={v => { if (pg.id !== 'settings') setPref(v ? 'Show page' : 'Hide page', x => { x.nav.hidden = v ? x.nav.hidden.filter(h => h !== pg.id) : [...x.nav.hidden, pg.id]; }); }} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <Pref title="Start page" sub="Opens when StudentOS starts.">
+        <select className="input" aria-label="Start page" value={p.startPage} onChange={e => { const v = e.target.value; setPref('Change start page', x => { x.startPage = v; }); }}>
+          {orderedPages(p.nav).filter(pg => pg.id !== 'settings').map(pg => <option key={pg.id} value={pg.id}>{pg.label}</option>)}
+        </select>
       </Pref>
       <Pref title="Sidebar width" sub={`${p.nav.width}px`}>
         <input type="range" min={208} max={320} step={4} value={p.nav.width} aria-label="Sidebar width" onChange={e => { const v = Number(e.target.value); setPref('Resize sidebar', x => { x.nav.width = v; }); }} />
