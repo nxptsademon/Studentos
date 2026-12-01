@@ -81,3 +81,13 @@ export function duration(minutes: number): string {
   const h = Math.floor(m / 60), r = m % 60;
   return `${h}h${r ? ` ${r}m` : ''}`;
 }
+
+/** `just now`, `5m ago`, `3h ago`, `2d ago` for a millisecond timestamp. */
+export function ago(ts: number, now = Date.now()): string {
+  const m = Math.max(0, Math.round((now - ts) / 60_000));
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.round(h / 24)}d ago`;
+}

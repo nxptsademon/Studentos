@@ -347,3 +347,25 @@ textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vert
 .opt-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-2); font-size: 13px; }
 .opt-row input[type='radio'] { margin-top: 3px; accent-color: var(--acc); }
 .col-gap { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- subjects ---------- */
+.subj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--gap); }
+.card.subj { gap: 14px; cursor: default; border-top: 3px solid var(--c); }
+.card.subj:hover { border-color: var(--line-2); border-top-color: var(--c); }
+.card.subj h3 { font-size: 15px; }
+.sw { width: 38px; height: 38px; border-radius: 11px; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; letter-spacing: 0.02em; }
+.sw.lg { width: 54px; height: 54px; border-radius: 15px; font-size: 18px; }
+.grade { font: 700 22px/1 var(--font-display); }
+.subj-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.subj-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.subj-grid-detail { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: var(--gap); align-items: start; }
+@media (max-width: 1100px) { .subj-grid-detail { grid-template-columns: minmax(0, 1fr); } }
+.col-stack { display: flex; flex-direction: column; gap: var(--gap); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; font-size: 13.5px; }
+.gtable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.gtable th { text-align: left; color: var(--ink-2); font-weight: 550; font-size: 12px; padding: 4px 0; }
+.gtable td { border-top: 1px solid var(--line); padding: 7px 0; }
+.gtable .r { text-align: right; }
+.lockic { color: var(--acc); display: inline-flex; vertical-align: -2px; margin-left: 4px; }
+.big-num { font: 600 30px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.li.plain { background: none; border-left: 0; border-right: 0; border-top: 0; width: calc(100% + 12px); font: inherit; color: inherit; }

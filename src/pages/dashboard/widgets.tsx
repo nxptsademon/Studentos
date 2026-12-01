@@ -167,7 +167,7 @@ export function ClassesWidget() {
           {ws.subjects.map(s => {
             const g = grade(s);
             return (
-              <div key={s.id} className="li">
+              <div key={s.id} className="li clickable" role="button" tabIndex={0} onClick={() => navigate('subjects', s.id)} onKeyDown={e => { if (e.key === 'Enter') navigate('subjects', s.id); }}>
                 <i className="dot" style={{ ['--c' as string]: s.color }} />
                 <div style={{ flex: 1 }}>
                   <div className="row"><span className="t trunc">{s.name}</span><span className="spacer" /><span className="mono small">{g ? `${letter(g)} · ${g.toFixed(0)}%` : '—'}</span></div>
