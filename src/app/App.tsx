@@ -9,13 +9,19 @@ import { startReminders } from '@/pages/reminders/engine';
 import { toast } from '@/ui/toast';
 import { ErrorBoundary } from './ErrorBoundary';
 import { pageById, PAGES } from './pages';
-import { navigate, useRoute, type PageId } from './router';
+import { navigate, openSearch, useRoute, useSearchOpen, type PageId } from './router';
+import { SearchPalette } from './SearchPalette';
 import { useGlobalShortcuts } from './shortcuts';
 import { Sidebar } from './Sidebar';
 import { useApplyTheme } from './theme';
 import { TitleBar } from './TitleBar';
 
 let welcomed = false;
+
+function SearchHost() {
+  const open = useSearchOpen();
+  return open ? <SearchPalette onClose={() => openSearch(false)} /> : null;
+}
 
 function Shell() {
   const { page } = useRoute();
@@ -80,6 +86,7 @@ export function App() {
     <ErrorBoundary title="StudentOS ran into a problem">
       <Shell />
       <TaskEditorHost />
+      <SearchHost />
       <Toaster />
     </ErrorBoundary>
   );

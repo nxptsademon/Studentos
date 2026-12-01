@@ -5,7 +5,7 @@ import { update, useApp, useWorkspace } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import { ProgressBar } from '@/ui/kit';
 import { visiblePages } from './navOrder';
-import { navigate, useRoute } from './router';
+import { navigate, openSearch, useRoute } from './router';
 
 function SaveIndicator() {
   const save = useApp(s => s.save);
@@ -30,6 +30,7 @@ export function Sidebar() {
 
   return (
     <nav className="sidebar" aria-label="Main">
+      <button type="button" className="search" onClick={() => openSearch()} title="Search (Ctrl+K)"><Icon name="search" size="sm" /><span>Search</span><kbd>Ctrl K</kbd></button>
       {groups.map(g => (
         <div key={g.id}>
           <div className="nav-label">{g.label}</div>

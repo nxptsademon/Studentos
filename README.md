@@ -143,6 +143,7 @@ CI also runs the web app's end-to-end Playwright suite.
 | Keys | Action |
 |---|---|
 | `Ctrl+Z` | Undo the last change (native text undo still works inside text fields) |
+| `Ctrl+K` | Search everything (tasks, notes, subjects, decks, events, pages) |
 | `Ctrl+N` | New task |
 | `Ctrl+,` | Settings |
 | `Esc` | Close a dialog |

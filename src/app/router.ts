@@ -12,3 +12,7 @@ export function navigate(page: PageId, section?: string): void {
 }
 export const useRoute = () => useStore(store, s => s);
 export const currentPage = () => store.get().page;
+
+const palette = createStore(false);
+export const openSearch = (v = true) => palette.set(v);
+export const useSearchOpen = () => useStore(palette, s => s);

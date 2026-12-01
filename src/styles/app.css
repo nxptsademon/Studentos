@@ -584,3 +584,15 @@ textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vert
 .bdg small { font-size: 11px; color: var(--ink-3); }
 .bdg.on { opacity: 1; border-style: solid; border-color: var(--acc-line); background: var(--acc-soft); }
 .bdg.on span { background: var(--acc); color: var(--acc-ink); }
+
+/* ---------- search palette ---------- */
+.palette { width: min(640px, 100%); align-self: start; margin-top: 10vh; background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow-2); overflow: hidden; animation: pop 0.18s ease; }
+.pal-in { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--ink-3); }
+.pal-in input { flex: 1; border: 0; outline: none; background: transparent; font-size: 16px; color: var(--ink); }
+.pal-list { max-height: 50vh; overflow-y: auto; padding: 6px; }
+.pal-item { display: grid; grid-template-columns: 18px minmax(0, 1fr) minmax(0, 0.8fr) auto; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; }
+.pal-item[aria-selected='true'] { background: var(--acc-soft); }
+.pal-item .t { font-weight: 550; }
+.pal-item .s { color: var(--ink-3); font-size: 12px; }
+.sidebar .search { cursor: default; width: 100%; text-align: left; }
+.sidebar .search:hover { border-color: var(--line-2); color: var(--ink-2); }
