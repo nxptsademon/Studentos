@@ -47,7 +47,7 @@ export async function toggleToolsWindow(): Promise<boolean> {
   await invoke('toggle_mini');
   return true;
 }
-export const showMainWindow = () => (isDesktop() ? invoke<void>('show_main_window') : Promise.resolve());
+export const showMainWindow = async (): Promise<void> => { if (isDesktop()) await invoke<null>('show_main_window'); };
 
 /** Listen to an event from the shell or another window. Returns an unsubscribe function. */
 export async function listen<T>(event: string, cb: (payload: T) => void): Promise<() => void> {
@@ -76,8 +76,8 @@ export async function chooseFolder(title: string): Promise<string | null> {
 /* ---- attachments ---- */
 export interface StoredFile { id: string; name: string; size: number }
 export const attachFile = (src: string) => invoke<StoredFile>('attach_file', { src });
-export const openAttachment = (id: string) => invoke<void>('open_attachment', { id });
-export const removeAttachment = (id: string) => invoke<void>('remove_attachment', { id });
+export const openAttachment = async (id: string): Promise<void> => { await invoke<null>('open_attachment', { id }); };
+export const removeAttachment = async (id: string): Promise<void> => { await invoke<null>('remove_attachment', { id }); };
 export async function attachmentUrl(id: string): Promise<string> {
   const path = await invoke<string>('attachment_path', { id });
   const { convertFileSrc } = await import('@tauri-apps/api/core');
@@ -90,12 +90,12 @@ export const defaultBackupDir = () => invoke<string>('default_backup_dir');
 export const backupNow = (dir: string, date: string, keep: number) => invoke<string>('backup_now', { dir: dir || null, date, keep });
 export const listBackups = (dir: string) => invoke<BackupInfo[]>('list_backups', { dir: dir || null });
 export const readBackup = (path: string) => invoke<string>('read_backup', { path });
-export const openFolder = (path: string) => invoke<void>('open_folder', { path });
+export const openFolder = async (path: string): Promise<void> => { await invoke<null>('open_folder', { path }); };
 
 /* ---- updates ---- */
 export interface UpdateInfo { version: string; notes: string; url: string; page: string }
 export const checkUpdate = (current: string) => invoke<UpdateInfo | null>('check_update', { current });
-export const installUpdate = (url: string) => invoke<void>('install_update', { url });
+export const installUpdate = async (url: string): Promise<void> => { await invoke<null>('install_update', { url }); };
 
 /* ---- start with Windows ---- */
 export async function autostart(): Promise<{ isEnabled: () => Promise<boolean>; enable: () => Promise<void>; disable: () => Promise<void> } | null> {
