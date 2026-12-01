@@ -13,6 +13,7 @@ import { changeStatus } from '@/pages/tasks/actions';
 import { openTaskEditor } from '@/pages/tasks/editorStore';
 import { LessonEditor } from '@/pages/timetable/LessonEditor';
 import { SubjectEditor } from './SubjectEditor';
+import { FIELD_LABEL } from '@/integrations/types';
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 const editSubject = (id: string, label: string, fn: (s: Subject) => void) => update(label, w => { const s = w.subjects.find(x => x.id === id); if (s) fn(s); });
@@ -78,12 +79,12 @@ function Grades({ ws, s }: { ws: Workspace; s: Subject }) {
           </tbody>
         </table>
       )}
-      <form className="row wrap" style={{ marginTop: 12 }} onSubmit={add}>
+      {isSynced(ws, s, 'grades') ? <p className="small muted" style={{ marginTop: 12 }}><Icon name="school" size="sm" /> Grades come from {syncSource(ws, s)} and update on every sync.</p> : <form className="row wrap" style={{ marginTop: 12 }} onSubmit={add}>
         <input className="input" style={{ flex: '2 1 140px' }} placeholder="e.g. Quiz 3" aria-label="Grade item" value={name} onChange={e => setName(e.target.value)} />
         <input className="input" style={{ flex: '1 1 70px', minWidth: 70 }} type="number" min={0} max={100} placeholder="Score %" aria-label="Score" value={score} onChange={e => setScore(e.target.value)} />
         <input className="input" style={{ flex: '1 1 70px', minWidth: 70 }} type="number" min={0} placeholder="Weight" aria-label="Weight" value={weight} onChange={e => setWeight(e.target.value)} />
         <Button type="submit" icon="plus" disabled={!name.trim() || score === ''}>Add</Button>
-      </form>
+      </form>}
     </Card>
   );
 }
@@ -156,7 +157,18 @@ function SubjectDetail({ ws, s }: { ws: Workspace; s: Subject }) {
           <Button icon="edit" onClick={() => setEditing(true)}>Edit</Button>
         </div>
       </div>
-      {src && <div className="notice" style={{ marginBottom: 16 }}><Icon name="school" size="sm" /><span>Synced from {src}. Fields marked with the school icon update automatically; grades you add yourself are kept.</span></div>}
+      {src && (() => {
+        const missing = (['teacher', 'email', 'room', 'credits', 'schedule', 'grades', 'attendance'] as const).filter(f => !isSynced(ws, s, f));
+        return (
+          <div className="notice" style={{ marginBottom: 16 }}><Icon name="school" size="sm" />
+            <span>Synced from {src}. Fields marked with the school icon update automatically.
+              {missing.length > 0 && <> <b>Not provided by {src}:</b> {missing.map(f => FIELD_LABEL[f].toLowerCase()).join(', ')} — fill {missing.length > 1 ? 'these' : 'this'} in yourself.</>}
+            </span>
+            <span className="spacer" />
+            <Button size="sm" onClick={() => navigate('school')}>Sync settings</Button>
+          </div>
+        );
+      })()}
 
       <div className="subj-grid-detail">
         <div className="col-stack">

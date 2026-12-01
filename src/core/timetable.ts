@@ -101,3 +101,26 @@ export function removeLesson(ws: Pick<Workspace, 'tasks' | 'timetable' | 'subjec
   rebuildSchedules(ws);
   return { unlinked, moved, deleted };
 }
+
+/**
+ * Replace the class times a school connection supplies for one subject. Existing lessons at the same
+ * day/start are reused (keeping their ids, so linked tasks stay attached).
+ */
+export function setSchoolLessons(ws: Pick<Workspace, 'timetable' | 'subjects'>, subjectId: string, connId: string, schedule: { day: number; start: string; end: string }[]): void {
+  const src = `school:${connId}`, T = ws.timetable;
+  const pool = T.lessons.filter(l => l.subject === subjectId && (l.src === src || !l.src.startsWith('school:')));
+  const keep: Lesson[] = [];
+  for (const c of schedule) {
+    const day = Number(c.day) as Weekday;
+    const m = pool.find(l => l.src === src && l.day === day && l.start === c.start) ?? pool.find(l => l.day === day && l.start === c.start);
+    if (m) {
+      pool.splice(pool.indexOf(m), 1);
+      Object.assign(m, { end: c.end, src, period: m.period || periodFor(T, c.start, c.end) });
+      keep.push(m);
+    } else {
+      keep.push({ id: `l${uid()}`, day, period: periodFor(T, c.start, c.end), start: c.start, end: c.end, subject: subjectId, teacher: '', room: '', weekType: 'all', notes: '', src });
+    }
+  }
+  T.lessons = T.lessons.filter(l => !(l.subject === subjectId && l.src === src) && !keep.includes(l)).concat(keep);
+  rebuildSchedules(ws);
+}

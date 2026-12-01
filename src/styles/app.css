@@ -373,3 +373,13 @@ textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vert
 .navlist-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; font-size: 13px; }
 .navlist-row:hover { background: var(--panel-2); }
 .btn.rot90 .icon { transform: rotate(90deg); }
+
+/* ---------- school sync ---------- */
+.card.mb { margin-bottom: 4px; }
+.prov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--gap); }
+.card.prov { gap: 10px; min-height: 210px; }
+.card.prov h3 { font-size: 14.5px; }
+.conn-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--acc-soft); color: var(--acc); display: grid; place-items: center; flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag.missing { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); }
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }

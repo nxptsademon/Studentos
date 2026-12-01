@@ -25,3 +25,18 @@ export function pickFile(accept: string): Promise<File | null> {
     input.click();
   });
 }
+
+/** Open a multi-file picker; resolves with an empty array if cancelled. */
+export function pickFiles(accept: string, multiple = true): Promise<File[]> {
+  return new Promise(resolve => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = accept;
+    input.multiple = multiple;
+    input.style.display = 'none';
+    input.addEventListener('change', () => { resolve([...(input.files ?? [])]); input.remove(); }, { once: true });
+    input.addEventListener('cancel', () => { resolve([]); input.remove(); }, { once: true });
+    document.body.append(input);
+    input.click();
+  });
+}
