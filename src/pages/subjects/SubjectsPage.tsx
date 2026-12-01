@@ -14,6 +14,7 @@ import { openTaskEditor } from '@/pages/tasks/editorStore';
 import { LessonEditor } from '@/pages/timetable/LessonEditor';
 import { SubjectEditor } from './SubjectEditor';
 import { timer } from '@/pages/focus/engine';
+import { openNote } from '@/pages/notes/viewState';
 import { FIELD_LABEL } from '@/integrations/types';
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
@@ -255,7 +256,7 @@ function SubjectDetail({ ws, s }: { ws: Workspace; s: Subject }) {
           )}
           <Card title="Notes & flashcards" icon="note">
             <p className="small muted">{notes.length} note{notes.length === 1 ? '' : 's'} · {decks.length} deck{decks.length === 1 ? '' : 's'} ({decks.reduce((a, k) => a + k.cards.filter(c => c.due <= d0).length, 0)} cards due)</p>
-            {notes.slice(0, 4).map(n => <div key={n.id} className="li"><Icon name="note" size="sm" /><span className="t trunc">{n.title}</span><span className="spacer" /><span className="faint tiny">{ago(n.updated)}</span></div>)}
+            {notes.slice(0, 5).map(n => <button key={n.id} type="button" className="li clickable plain" onClick={() => { openNote(n.id); navigate('notes'); }}><Icon name="note" size="sm" /><span className="t trunc">{n.title || 'Untitled'}</span><span className="spacer" /><span className="faint tiny">{ago(n.updated)}</span></button>)}
           </Card>
         </div>
       </div>

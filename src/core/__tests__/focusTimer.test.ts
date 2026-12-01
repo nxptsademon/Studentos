@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultPrefs } from '../prefs';
-import { clock, focusedMinutes, initialTimer, label, nextPhase, phaseLength, remaining, reset, toggle } from '../focusTimer';
+import { clock, focusedMinutes, initialTimer, label, nextPhase, phaseLength, remaining, reset, toggle, type TimerState } from '../focusTimer';
 
 const p = defaultPrefs();
 describe('focus timer', () => {
@@ -26,7 +26,7 @@ describe('focus timer', () => {
     expect(phaseLength(s, p)).toBe(15 * 60);
   });
   it('runs a stopwatch and resets', () => {
-    let s = { ...initialTimer(), mode: 'stopwatch' as const };
+    let s: TimerState = { ...initialTimer(), mode: 'stopwatch' };
     s = toggle(s, p, 0);
     expect(remaining(s, p, 90_000)).toBe(90);
     s = reset(s);
