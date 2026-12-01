@@ -87,14 +87,20 @@ jobs:
           name: StudentOS-windows
           path: release/*.exe
           if-no-files-found: error
-      - name: Publish release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: release/*.exe
-          generate_release_notes: true
+      - name: Publish release
+        # Tags publish their own release; pushes to main publish v<package.json version> once (if it doesn't exist yet).
+        if: github.event_name == 'push'
+        shell: pwsh
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = if ('${{ github.ref }}'.StartsWith('refs/tags/v')) { '${{ github.ref_name }}' } else { "v$version" }
+          gh release view $tag --repo ${{ github.repository }} *> $null
+          if ($LASTEXITCODE -eq 0) { Write-Host "Release $tag already exists — skipping."; exit 0 }
+          $notes = "StudentOS for Windows $tag`n`n- **StudentOS-Setup.exe** — installer (per-user, no admin rights)`n- **StudentOS.exe** — portable app`n`nSee CHANGELOG.md for what's new."
+          gh release create $tag release/StudentOS-Setup.exe release/StudentOS.exe --repo ${{ github.repository }} --target ${{ github.sha }} --title "StudentOS $tag" --notes $notes
+          exit $LASTEXITCODE
 
 permissions:
   contents: write
