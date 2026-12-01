@@ -8,7 +8,7 @@ export const normCode = (c: string | null | undefined) => String(c ?? '').toUppe
 
 /** CSV with a header row → objects keyed by header. */
 export function parseCSV(input: string): Record<string, string>[] {
-  const text = input.replace(/^﻿/, '');
+  const text = input.replace(/^\uFEFF/, '');
   const rows: string[][] = [];
   let row: string[] = [], f = '', q = false;
   for (let i = 0; i < text.length; i++) {

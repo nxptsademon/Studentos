@@ -158,8 +158,8 @@ export function disconnect(ws: Workspace, connId: string, removeData: boolean): 
   }
   for (const s of ws.subjects) {
     if (s.sync) {
-      for (const f of Object.keys(s.sync.own) as SubjectField[]) if (s.sync.own[f] === connId) delete s.sync.own[f];
-      delete s.sync.links[connId];
+      s.sync.own = Object.fromEntries(Object.entries(s.sync.own).filter(([, v]) => v !== connId));
+      s.sync.links = Object.fromEntries(Object.entries(s.sync.links).filter(([k]) => k !== connId));
       if (!Object.keys(s.sync.links).length) delete s.sync;
     }
     if (s.createdBy === connId) delete s.createdBy;
@@ -167,7 +167,7 @@ export function disconnect(ws: Workspace, connId: string, removeData: boolean): 
   }
   for (const t of ws.tasks) if (t.ext?.conn === connId) delete t.ext;
   for (const e of ws.events) if (e.ext?.conn === connId) delete e.ext;
-  if (ws.profile.sync) for (const k of Object.keys(ws.profile.sync)) if (ws.profile.sync[k] === connId) delete ws.profile.sync[k];
+  if (ws.profile.sync) ws.profile.sync = Object.fromEntries(Object.entries(ws.profile.sync).filter(([, v]) => v !== connId));
   for (const l of ws.timetable.lessons) if (l.src === `school:${connId}`) l.src = 'manual';
   ws.integrations.connections = ws.integrations.connections.filter(c => c.id !== connId);
   rebuildSchedules(ws);
