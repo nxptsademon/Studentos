@@ -24,8 +24,10 @@ export function Sidebar() {
   const lv = useMemo(() => level(xp(ws)), [ws]);
 
   const groups = [
-    { id: 'main', label: 'Workspace' },
-    { id: 'system', label: 'System' }
+    { id: 'plan', label: 'Plan' },
+    { id: 'study', label: 'Study' },
+    { id: 'you', label: 'You' },
+    { id: 'system', label: '' }
   ] as const;
 
   return (
@@ -33,7 +35,7 @@ export function Sidebar() {
       <button type="button" className="search" onClick={() => openSearch()} title="Search (Ctrl+K)"><Icon name="search" size="sm" /><span>Search</span><kbd>Ctrl K</kbd></button>
       {groups.map(g => (
         <div key={g.id}>
-          <div className="nav-label">{g.label}</div>
+          {g.label ? <div className="nav-label">{g.label}</div> : <div className="nav-sep" />}
           {visiblePages(ws.prefs.nav).filter(p => p.group === g.id).map(p => (
             <button key={p.id} type="button" className="nav-item" aria-current={page === p.id ? 'page' : undefined}
               onClick={() => navigate(p.id)} title={collapsed ? p.label : undefined}>

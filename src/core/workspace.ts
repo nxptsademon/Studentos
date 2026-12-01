@@ -30,6 +30,8 @@ export function normalizePrefs(raw: unknown): Prefs {
   if (!Array.isArray(p.dashboards) || p.dashboards.length === 0) p.dashboards = defaultDashboards();
   if (!p.dashboards.some(x => x.id === p.activeDash)) p.activeDash = p.dashboards[0]!.id;
   if (!Array.isArray(p.customQuotes)) p.customQuotes = [];
+  p.alerts = { ...d.alerts, ...(isObj(raw.alerts) ? raw.alerts : {}) } as Prefs['alerts'];
+  if (!Array.isArray(p.themes)) p.themes = [];
   return p;
 }
 

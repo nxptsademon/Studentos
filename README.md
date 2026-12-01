@@ -1,172 +1,87 @@
 # StudentOS
 
-**The all-in-one student workspace for Windows.** Tasks, timetable, subjects and school sync in one fast, offline-first desktop app that you can make your own.
+**The all-in-one study app for Windows.** Timetable, tasks, calendar, notes, flashcards, a focus timer and reminders in one fast app. Everything is saved on your PC and works offline.
 
 ![StudentOS dashboard](docs/screenshots/desktop/dashboard.png)
 
-StudentOS is a native Windows desktop app built with **Tauri 2**, **React**, **TypeScript** and **Vite**. Your data stays on your PC as one JSON file. Every save is atomic and keeps a backup. No account is needed, and nothing is sent anywhere.
-
-> **Status:** this is the desktop rewrite (v0.x). It currently includes the dashboard, tasks, timetable, subjects, school sync and settings. Pages are added only once they are complete. The original web app, which has every module, still lives in [`app/`](app) and is being ported page by page (see [Roadmap](#roadmap)).
-
----
-
-## Contents
-
-- [Download](#download)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Development](#development)
-- [Building the Windows app](#building-the-windows-app)
-- [Project structure](#project-structure)
-- [Testing](#testing)
-- [Keyboard shortcuts](#keyboard-shortcuts)
-- [Documentation](#documentation)
-- [Roadmap](#roadmap)
-
 ## Download
 
-Every push to `main` builds the Windows app on GitHub Actions. Get it from either place:
+Go to **[Releases](https://github.com/nxptsademon/Studentos/releases/latest)** and download:
 
-- **Releases**: tagged versions (`v*`) attach `StudentOS-Setup.exe` (installer) and `StudentOS.exe` (portable).
-- **Actions**: open the latest *CI* run and download the **StudentOS-windows** artifact.
+- **StudentOS-Setup.exe**: installs StudentOS for your user account. No admin rights are needed. *(recommended)*
+- **StudentOS.exe**: the portable app, which runs without installing.
 
-The installer is per-user, so it needs no admin rights. It uses the WebView2 runtime, which is built into Windows 10 and 11 and is downloaded automatically if it's missing.
+The first time you run it, Windows may say *“Windows protected your PC”* because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
-## Features
+On first launch a short welcome asks for your name and preferred look, then lets you start with an empty workspace or explore with sample data.
 
-| Area | Highlights |
+## What's inside
+
+| | |
 |---|---|
-| **Desktop shell** | A frameless window with a custom Windows title bar (drag region, minimise/maximise/close). The window remembers its size and position, and only one copy runs at a time. A Segoe UI Variable–based design follows the Windows light or dark mode. |
-| **Offline storage** | Your data is a single workspace file in `%APPDATA%\app.studentos.desktop`. Saves are atomic (temp file, then fsync, then rename) with an automatic backup copy. It loads the backup if the main file is ever damaged. You can export and import backups, including backups from the web app. |
-| **Dashboard** | 13 widgets: greeting and stats, schedule, up-next tasks, next class, deadlines, subjects, streak, weekly focus, goals, quick note, calendar, flashcards and quote. You can drag to reorder, resize, pin, remove, add, keep several dashboards (e.g. *Home* and *Exam mode*) and lock the layout. |
-| **Calendar & planner** | Day, week, month and agenda views of classes, tasks, exams/events and study blocks; layer toggles; double-click to add, drag to reschedule; **Plan my week** places study blocks for upcoming tasks around your classes. |
-| **Tasks** | List, Kanban board (drag between columns) and two-week calendar (drag to reschedule). Search, filters and six sort orders, including *smart sort*. A full editor with checklist, subtasks, repeat, colour, archive and safe delete. |
-| **Task ↔ class linking** | Link a task to a specific lesson (subject, day and period). It then appears on that class in the timetable, in the task manager and in the subject's workspace. If you move the lesson, its tasks move with it. |
-| **Timetable** | A weekly grid by bell period with A/B weeks, an optional weekend and highlighting of today and the current class. Includes a lesson editor, a bell-times editor, *+ Task* on every class, and safe lesson deletion (keep, move or delete linked tasks). |
-| **XLSX import** | A strict template you can download. Validation lists errors row by row, and nothing is imported unless the whole file is valid. It detects duplicates and clashes, shows a preview (New, Already there, Clash, School lesson), and the whole import is one undo step. The XLSX reader and writer are built in, with no third-party library. |
-| **Focus** | Pomodoro, custom, countdown and stopwatch; keeps running on every page (title-bar pill) and across restarts; Windows notifications; fullscreen focus mode; session history; generated ambient sound. |
-| **Notes** | Markdown with live preview, LaTeX (KaTeX, offline), tables, interactive checklists, code blocks and images; folders, subjects, tags, pins and favourites. |
-| **Flashcards** | Decks with Markdown/LaTeX cards; SM-2 spaced repetition, flip-through, multiple choice, written answers (typo-tolerant), quiz and timed modes; accuracy, retention, mastered and difficult cards; review history. |
-| **Reminders** | Time, recurring, before-class and check-in reminders with Windows notifications and a morning digest. |
-| **Analytics** | Focus time, sessions, on-time completion, 18-week heatmap, time by subject, weekly trend, best days, time of day, subject performance. |
-| **Profile** | Personal details, XP and levels, 12 badges, activities & achievements timeline. |
-| **Subjects** | A workspace for each subject: overview, assignments, weighted grades, attendance, classes, resources (https only), study time and exams. |
-| **School sync** | A provider-based integration layer. **ManageBac** (calendar feed), **OneRoster** (PowerSchool, Infinite Campus, Skyward, Clever, ClassLink…), **iCal** (Canvas, Moodle, Blackboard, Brightspace, Schoology, Google Classroom, Teams) and a demo school. You see a preview first, each synced field is owned by one source, and school data is read-only. Anything the school doesn't provide stays editable for manual entry. |
-| **Personalization** | Theme (system, light, dark, AMOLED), accent colour, density, card style, font, text size, corner radius, motion and contrast. You can reorder and hide sidebar pages, set the sidebar width and choose the start page. |
-| **Undo** | Press `Ctrl+Z`, or use the **Undo** button in the title bar, to revert one action at a time. A toast confirms what was undone. Undo never overwrites data that came from a school system. |
+| **Dashboard** | Your day at a glance: classes, next tasks, deadlines, focus timer, streak, goals and more. Rearrange, resize, add or remove widgets, and keep several dashboards (e.g. *Exam mode*). |
+| **Calendar & planner** | Day, week, month and agenda views of classes, tasks, exams and study blocks. Double-click to add something and drag to move it. **Plan my week** finds time for upcoming tasks around your classes. |
+| **Tasks** | Quick add in plain English (*“Essay draft fri 5pm !high #history”*). List, board and calendar views. Checklists, subtasks, repeats and priorities. Link a task to a specific class period. |
+| **Timetable** | Weekly grid by period, with A/B weeks. Linked tasks appear on their class. Import your whole timetable from Excel using the built-in template. |
+| **Subjects** | One page per subject: assignments, grades with a weighted average, attendance, classes, resources and study time. |
+| **Focus** | Pomodoro, custom, countdown and stopwatch timers. The timer keeps running on every page, offers a fullscreen focus mode and plays background sounds (rain, ocean, café, noise, lo-fi). |
+| **Notes** | Markdown with live preview, math formulas (LaTeX, works offline), tables, tick-box checklists, code and images. Organise with folders, subjects and tags. |
+| **Flashcards** | Spaced repetition plus flip-through, multiple choice, typed answers, quiz and timed modes. Shows your stats and the cards you find difficult. |
+| **Reminders** | Reminders at a set time, repeating, before a class, or when you check in at a place. They arrive as Windows notifications with **7 sounds to choose from**, which you can also set per reminder, plus a morning summary. |
+| **Analytics & profile** | Study heatmap, time per subject, best days and hours, subject performance, XP, levels, badges and an activities timeline. |
+| **Make it yours** | 9 theme presets, plus your own themes that you can save, export and import to share. 13 wallpapers (some animated) or your own picture. Accent colour, light/dark/AMOLED, font, density, corner radius and sidebar order. |
+| **Never lose work** | Undo with **Ctrl+Z** or the Undo button. Saving is automatic and crash-safe, a backup copy is kept, and you can export or import a backup file. |
+
+StudentOS stays in the **system tray** when you close the window, so reminders and the timer keep working. Right-click the tray icon to quit, or turn this off in *Settings → Sounds & alerts*.
 
 ## Screenshots
 
 | | |
 |---|---|
-| ![Timetable](docs/screenshots/desktop/timetable.png) | ![XLSX import preview](docs/screenshots/desktop/timetable-import.png) |
-| **Timetable**, with a task linked to Monday's first lesson | **XLSX import**: a preview with new, duplicate and clashing lessons |
-| ![Subject workspace](docs/screenshots/desktop/subject.png) | ![Tasks board](docs/screenshots/desktop/tasks-board.png) |
-| **Subject workspace** | **Tasks**: Kanban board |
-| ![School sync preview](docs/screenshots/desktop/school-sync.png) | ![Dark mode](docs/screenshots/desktop/dashboard-dark.png) |
-| **School sync**: what the school provides vs. what you fill in | **Dark mode** with a violet accent |
-
-## Development
-
-Requirements:
-- Node.js 20.19 or newer.
-- For the desktop shell, [Rust](https://rustup.rs) (stable) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). On Windows these are the Microsoft C++ Build Tools and WebView2.
-
-```bash
-npm install
-npm run dev            # UI only, in the browser at http://localhost:1420 (uses localStorage)
-npm run desktop:dev    # the real desktop app with hot reload
-```
-
-Useful scripts:
-
-| Script | What it does |
-|---|---|
-| `npm run typecheck` | TypeScript in strict mode (`noUncheckedIndexedAccess` and more) |
-| `npm run lint` | ESLint (typescript-eslint strict and React Hooks), zero warnings allowed |
-| `npm test` | Vitest unit and component tests |
-| `npm run check` | All three of the above |
-| `npm run build` | Typecheck, then a production Vite build to `dist/` |
-| `npm run legacy` / `npm run test:legacy` | Serve or test the original web app in `app/` |
-
-## Building the Windows app
-
-```bash
-npm run desktop:build
-```
-
-The output is written to `src-tauri/target/release/`:
-
-- `StudentOS.exe`: the app itself (portable)
-- `bundle/nsis/StudentOS_<version>_x64-setup.exe`: the installer. CI publishes it as `StudentOS-Setup.exe`.
-
-CI builds on `windows-latest`. Pushing a tag such as `v0.3.0` creates a GitHub Release with both files attached.
-
-## Project structure
-
-```
-src/                     Desktop app UI (React + TypeScript)
-  app/                   Shell: title bar, sidebar, routing, theme, shortcuts, error boundary
-  core/                  Pure, typed domain logic (no React): dates, tasks, timetable, XLSX import, subjects, stats, seed data
-  integrations/          School sync: provider contract, registry, sync engine, providers (ManageBac, OneRoster, iCal, demo)
-  lib/                   Zero-dependency ZIP and XLSX reader/writer
-  pages/                 One folder per page (dashboard, tasks, timetable, subjects, school, settings)
-  platform/              Desktop bridge (Tauri commands, window controls) and file helpers
-  state/                 Store, persistence adapters, undo
-  ui/                    Design-system components (Button, Card, Modal, Toasts, icons…)
-  styles/                Design tokens and component styles
-src-tauri/               Rust shell: window, single instance, window state, atomic storage commands, installer config
-app/                     The original web app (reference while porting; has its own e2e tests)
-docs/                    Architecture, integrations, timetable import, screenshots
-samples/                 Example files for every importer
-.github/workflows/       CI: checks, legacy e2e, Windows build and release
-```
-
-## Testing
-
-```bash
-npm test
-```
-
-There are 75+ Vitest tests:
-- **Domain logic:** dates, stats, tasks, timetable, XLSX validation and planning, subjects, and normalization of saved files.
-- **Undo protections:** school-owned fields, grades, lessons and tasks are never reverted.
-- **Store:** structural sharing, saving and corrupt-file errors.
-- **Dashboard layout operations.**
-- **School sync:** parsing iCal and OneRoster, and every rule of the sync engine.
-- **Component tests:** the app shell, Tasks and Subjects pages, run in jsdom.
-
-CI also runs the web app's end-to-end Playwright suite.
+| ![Calendar](docs/screenshots/desktop/calendar.png) | ![Timetable](docs/screenshots/desktop/timetable.png) |
+| **Calendar** with auto-planned study blocks | **Timetable** with a task on a class |
+| ![Notes](docs/screenshots/desktop/notes.png) | ![Flashcards](docs/screenshots/desktop/flashcards-study.png) |
+| **Notes** with formulas and checklists | **Flashcards** spaced-repetition review |
+| ![Focus](docs/screenshots/desktop/focus.png) | ![Themes](docs/screenshots/desktop/themes.png) |
+| **Focus** timer | **Themes & wallpapers** |
+| ![Sounds](docs/screenshots/desktop/sounds.png) | ![Dark mode](docs/screenshots/desktop/dashboard-dark.png) |
+| **Reminder & timer sounds** | **Dark mode** |
 
 ## Keyboard shortcuts
 
 | Keys | Action |
 |---|---|
-| `Ctrl+Z` | Undo the last change (native text undo still works inside text fields) |
-| `Ctrl+K` | Search everything (tasks, notes, subjects, decks, events, pages) |
+| `Ctrl+K` | Search everything |
 | `Ctrl+N` | New task |
+| `Ctrl+Z` | Undo |
 | `Ctrl+,` | Settings |
-| `Esc` | Close a dialog |
+| `Ctrl+/` or `?` | Show all shortcuts |
 
-## Documentation
+## For developers
 
-- [Architecture](docs/ARCHITECTURE.md): desktop shell, state and persistence, undo, timetable model, theming
-- [School integrations](docs/INTEGRATIONS.md): provider contract and how to add a new school system
-- [Timetable import](docs/TIMETABLE_IMPORT.md): template specification and validation rules
-- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+StudentOS is built with **Tauri 2** (Rust) and **React + TypeScript + Vite**.
 
-## Roadmap
+```bash
+npm install
+npm run dev            # UI in the browser (http://localhost:1420)
+npm run desktop:dev    # the desktop app with hot reload (needs Rust + Tauri prerequisites)
+npm run check          # typecheck + lint + tests
+npm run desktop:build  # builds StudentOS.exe and the installer
+```
 
-Ported so far: dashboard, tasks, timetable with XLSX import, calendar & planner, subjects, focus timer, notes, flashcards, reminders, analytics, profile & activities, school sync, settings and personalization, undo.
+Every push to `main` builds the Windows app on GitHub Actions. When the version in `package.json` changes, a new GitHub Release is published automatically with both `.exe` files.
 
-Next, in order:
-1. ~~Calendar and planner (time blocking, linked to tasks and lessons)~~ (done in 0.4.0)
-2. ~~Focus timer with native Windows notifications~~ (done in 0.3.0)
-3. ~~Notes (Markdown + LaTeX) and flashcards (spaced repetition)~~ (done in 0.3.0)
-4. ~~Reminders, analytics, activities and profile~~ (done in 0.5.0); files and an offline study assistant next
-5. Theme presets and custom theme export/import; widget resizing by dragging
-6. Native save/open dialogs and automatic daily backups
-7. Code signing for the installer
+```
+src/app        shell: title bar, sidebar, routing, theme, search, shortcuts, onboarding
+src/core       typed, tested logic: dates, tasks, timetable, calendar, reminders, flashcards, themes…
+src/pages      one folder per page
+src/platform   desktop bridge, notifications, sounds, files
+src/state      store, saving, undo
+src/ui         design-system components
+src-tauri      Rust shell: window, tray, storage, notifications, installer
+```
+
+More: [Architecture](docs/ARCHITECTURE.md) · [Timetable import](docs/TIMETABLE_IMPORT.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## License
 

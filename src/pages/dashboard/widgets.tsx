@@ -9,6 +9,7 @@ import { update, useWorkspace } from '@/state/workspace';
 import { navigate } from '@/app/router';
 import { changeStatus } from '@/pages/tasks/actions';
 import { openTaskEditor } from '@/pages/tasks/editorStore';
+import { QuickAdd } from '@/pages/tasks/QuickAdd';
 import { lessonChip } from '@/core/tasks';
 import { Icon } from '@/ui/Icon';
 import { Badge, Card, EmptyState, ProgressBar } from '@/ui/kit';
@@ -104,6 +105,7 @@ export function TasksWidget() {
   const open = openTasks(ws);
   return (
     <Card title="Up next" icon="tasks" action={<button type="button" className="card-link" onClick={() => navigate('tasks')}>{open.length} open · View all</button>}>
+      <QuickAdd compact />
       {list.length === 0 ? <EmptyState icon="check" title="All caught up">No open tasks. Enjoy the free time.</EmptyState> : (
         <div className="list">
           {list.map(t => {

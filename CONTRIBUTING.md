@@ -18,7 +18,6 @@ npm run check          # typecheck + lint + tests — run before every commit
 - **Never overwrite school data.** Respect `subject.sync.own`, `task.ext` and `school:` lessons. Undo already protects them, so your code must too.
 - **No placeholder pages.** Add a page to `src/app/pages.ts` only once it is complete, with loading, empty and error states.
 - **Treat imported data as text.** Render it as text, never as HTML. Links must be `https://`.
-- **New school systems** are a single provider. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 - **Test it.** Add a Vitest test next to the code you change, and check light mode, dark mode and a narrow window.
 
 ## Commit messages

@@ -2,7 +2,7 @@
 import { today } from '@/core/dates';
 import { dueReminders, morningDigest } from '@/core/reminders';
 import { notify } from '@/platform/notify';
-import { chime } from '@/platform/sound';
+import { playSound } from '@/platform/sound';
 import { appStore, update } from '@/state/workspace';
 import { toast } from '@/ui/toast';
 
@@ -20,7 +20,11 @@ export function checkReminders(now = new Date()): void {
     if (now.getHours() >= 7) w.meta.digest = t;
   });
   for (const f of fires) { void notify(f.title, f.body); toast(f.title, { icon: 'bell', body: f.body, ttl: 10_000 }); }
-  if (fires.length) chime();
+  if (fires.length) {
+    const r = ws.reminders.find(x => x.id === fires[0]!.id);
+    playSound(r?.sound || ws.prefs.alerts.reminder, ws.prefs.alerts.volume);
+  }
+  else if (digest) playSound(ws.prefs.alerts.reminder, ws.prefs.alerts.volume * 0.6);
   if (digest) void notify('Today', digest);
 }
 

@@ -9,7 +9,6 @@ import { SettingsPage } from '@/pages/settings/SettingsPage';
 import { TasksPage } from '@/pages/tasks/TasksPage';
 import { TimetablePage } from '@/pages/timetable/TimetablePage';
 import { SubjectsPage } from '@/pages/subjects/SubjectsPage';
-import { SchoolPage } from '@/pages/school/SchoolPage';
 import { FocusPage } from '@/pages/focus/FocusPage';
 import { NotesPage } from '@/pages/notes/NotesPage';
 import { FlashcardsPage } from '@/pages/flashcards/FlashcardsPage';
@@ -19,21 +18,20 @@ import { AnalyticsPage } from '@/pages/analytics/AnalyticsPage';
 import { ProfilePage } from '@/pages/profile/ProfilePage';
 import type { PageId } from './router';
 
-export interface PageDef { id: PageId; label: string; icon: IconName; group: 'main' | 'system'; component: ComponentType }
+export interface PageDef { id: PageId; label: string; icon: IconName; group: 'plan' | 'study' | 'you' | 'system'; component: ComponentType }
 
 export const PAGES: readonly PageDef[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: 'home', group: 'main', component: DashboardPage },
-  { id: 'calendar', label: 'Calendar', icon: 'cal', group: 'main', component: CalendarPage },
-  { id: 'tasks', label: 'Tasks', icon: 'tasks', group: 'main', component: TasksPage },
-  { id: 'timetable', label: 'Timetable', icon: 'table', group: 'main', component: TimetablePage },
-  { id: 'subjects', label: 'Subjects', icon: 'book', group: 'main', component: SubjectsPage },
-  { id: 'focus', label: 'Focus', icon: 'timer', group: 'main', component: FocusPage },
-  { id: 'notes', label: 'Notes', icon: 'note', group: 'main', component: NotesPage },
-  { id: 'flashcards', label: 'Flashcards', icon: 'layers', group: 'main', component: FlashcardsPage },
-  { id: 'reminders', label: 'Reminders', icon: 'bell', group: 'main', component: RemindersPage },
-  { id: 'analytics', label: 'Analytics', icon: 'chart', group: 'main', component: AnalyticsPage },
-  { id: 'profile', label: 'Profile', icon: 'user', group: 'main', component: ProfilePage },
-  { id: 'school', label: 'School sync', icon: 'school', group: 'system', component: SchoolPage },
+  { id: 'dashboard', label: 'Dashboard', icon: 'home', group: 'plan', component: DashboardPage },
+  { id: 'calendar', label: 'Calendar', icon: 'cal', group: 'plan', component: CalendarPage },
+  { id: 'tasks', label: 'Tasks', icon: 'tasks', group: 'plan', component: TasksPage },
+  { id: 'timetable', label: 'Timetable', icon: 'table', group: 'plan', component: TimetablePage },
+  { id: 'subjects', label: 'Subjects', icon: 'book', group: 'study', component: SubjectsPage },
+  { id: 'focus', label: 'Focus', icon: 'timer', group: 'study', component: FocusPage },
+  { id: 'notes', label: 'Notes', icon: 'note', group: 'study', component: NotesPage },
+  { id: 'flashcards', label: 'Flashcards', icon: 'layers', group: 'study', component: FlashcardsPage },
+  { id: 'reminders', label: 'Reminders', icon: 'bell', group: 'plan', component: RemindersPage },
+  { id: 'analytics', label: 'Analytics', icon: 'chart', group: 'you', component: AnalyticsPage },
+  { id: 'profile', label: 'Profile', icon: 'user', group: 'you', component: ProfilePage },
   { id: 'settings', label: 'Settings', icon: 'gear', group: 'system', component: SettingsPage }
 ];
 

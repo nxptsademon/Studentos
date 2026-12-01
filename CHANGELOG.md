@@ -2,7 +2,20 @@
 
 All notable changes to StudentOS are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] — StudentOS for Windows (desktop rewrite)
+## [0.6.0] — 2026-12-01
+
+### Added
+- Reminder and timer sounds: 7 synthesized sounds (chime, bell, marimba, harp, digital, pop, alarm) with preview, volume and a per-reminder sound; Windows now allows alert audio without a click first.
+- System tray: closing the window keeps StudentOS running so reminders and the timer still fire (can be turned off).
+- Theme presets, custom themes (save, export, import), 13 wallpapers (4 animated) and your own background image.
+- First-run welcome (name, look, start empty or with sample data); "Start fresh" in Settings → Data.
+- Natural-language quick add for tasks on the Tasks page and dashboard.
+- Keyboard shortcuts list (Ctrl+/ or ?); sidebar grouped into Plan, Study and You.
+
+### Removed
+- School sync (ManageBac, OneRoster, iCal) and the AI assistant — they depended on exports and services that didn't work reliably for students.
+
+## [0.5.x] — StudentOS for Windows (desktop rewrite)
 
 ### Added
 - **Desktop app:** Tauri 2 shell with a frameless window and custom Windows title bar, single instance, remembered window state, NSIS installer and portable exe (`StudentOS-Setup.exe`, `StudentOS.exe`), built on GitHub Actions and attached to releases on `v*` tags.

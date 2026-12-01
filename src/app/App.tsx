@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { boot, useApp } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import { Spinner } from '@/ui/kit';
@@ -9,18 +9,22 @@ import { startReminders } from '@/pages/reminders/engine';
 import { toast } from '@/ui/toast';
 import { ErrorBoundary } from './ErrorBoundary';
 import { pageById, PAGES } from './pages';
-import { navigate, openSearch, useRoute, useSearchOpen, type PageId } from './router';
+import { navigate, openHelp, openSearch, useHelpOpen, useRoute, useSearchOpen, type PageId } from './router';
+import { Onboarding } from './Onboarding';
+import { ShortcutsHelp } from './ShortcutsHelp';
 import { SearchPalette } from './SearchPalette';
 import { useGlobalShortcuts } from './shortcuts';
 import { Sidebar } from './Sidebar';
 import { useApplyTheme } from './theme';
+import { setCloseToTray } from '@/platform/desktop';
 import { TitleBar } from './TitleBar';
 
 let welcomed = false;
 
 function SearchHost() {
   const open = useSearchOpen();
-  return open ? <SearchPalette onClose={() => openSearch(false)} /> : null;
+  const help = useHelpOpen();
+  return <>{open && <SearchPalette onClose={() => openSearch(false)} />}{help && <ShortcutsHelp onClose={() => openHelp(false)} />}</>;
 }
 
 function Shell() {
@@ -48,6 +52,9 @@ export function App() {
   const error = useApp(s => s.error);
   const prefs = useApp(s => s.ws?.prefs);
   const firstRun = useApp(s => s.firstRun);
+  const [onboard, setOnboard] = useState(false);
+  const closeToTray = prefs?.closeToTray;
+  useEffect(() => { if (closeToTray !== undefined) void setCloseToTray(closeToTray).catch(() => undefined); }, [closeToTray]);
   useApplyTheme(prefs);
   useGlobalShortcuts();
 
@@ -55,10 +62,7 @@ export function App() {
     if (status !== 'ready') return;
     resumeTimer();
     startReminders();
-    if (firstRun && !welcomed) {
-      welcomed = true;
-      toast('Welcome to StudentOS', { body: 'Sample data is loaded so you can explore. Replace it any time in Settings → Data.', icon: 'spark', ttl: 7000 });
-    }
+    if (firstRun && !welcomed) { welcomed = true; setOnboard(true); }
   }, [status, firstRun]);
 
   // Respect the start page preference once, after loading.
@@ -87,6 +91,7 @@ export function App() {
       <Shell />
       <TaskEditorHost />
       <SearchHost />
+      {onboard && <Onboarding onDone={() => setOnboard(false)} />}
       <Toaster />
     </ErrorBoundary>
   );

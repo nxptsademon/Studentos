@@ -7,6 +7,7 @@ import { Icon } from '@/ui/Icon';
 import { Badge, Button, EmptyState, ProgressBar, Segmented } from '@/ui/kit';
 import { changeStatus, reschedule } from './actions';
 import { openTaskEditor } from './editorStore';
+import { QuickAdd } from './QuickAdd';
 import { resetFilter, setFilter, setTaskView, useTaskView, type TaskView } from './viewState';
 
 const DRAG_TYPE = 'application/x-studentos-task';
@@ -171,6 +172,7 @@ export function TasksPage() {
         </div>
       </div>
 
+      <QuickAdd />
       <div className="toolbar" role="search">
         <label className="searchbox"><Icon name="search" size="sm" />
           <input className="input" placeholder="Search tasks" value={filter.q} aria-label="Search tasks" onChange={e => setFilter({ q: e.target.value })} />

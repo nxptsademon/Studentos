@@ -5,6 +5,8 @@ import { Icon } from '@/ui/Icon';
 import { performUndo } from './actions';
 import { navigate, useRoute } from './router';
 import { timerText, useTimer } from '@/pages/focus/engine';
+import { notify } from '@/platform/notify';
+import { appStore } from '@/state/workspace';
 
 /**
  * Custom Windows title bar. The window is frameless (see tauri.conf.json), so this
@@ -45,7 +47,13 @@ export function TitleBar({ title }: { title: string }) {
         <div className="wincontrols">
           <button type="button" aria-label="Minimise" onClick={() => void windowAction('minimize')}><Icon name="minimize" /></button>
           <button type="button" aria-label={maximized ? 'Restore' : 'Maximise'} onClick={() => void windowAction('toggleMaximize')}><Icon name={maximized ? 'restore' : 'maximize'} /></button>
-          <button type="button" className="close" aria-label="Close" onClick={() => void windowAction('close')}><Icon name="x" /></button>
+          <button type="button" className="close" aria-label="Close" onClick={() => {
+            if (appStore.get().ws?.prefs.closeToTray && !localStorage.getItem('studentos.trayTip')) {
+              localStorage.setItem('studentos.trayTip', '1');
+              void notify('StudentOS is still running', 'It stays in the system tray so your reminders and timer keep working. Right-click the tray icon to quit.');
+            }
+            void windowAction('close');
+          }}><Icon name="x" /></button>
         </div>
       )}
     </header>

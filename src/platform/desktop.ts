@@ -9,6 +9,11 @@ export async function invoke<T>(cmd: string, args?: Record<string, unknown>): Pr
   return tauriInvoke<T>(cmd, args);
 }
 
+/** Tell the shell whether closing the window should keep StudentOS in the tray. */
+export async function setCloseToTray(enabled: boolean): Promise<void> {
+  if (isDesktop()) await invoke('set_close_to_tray', { enabled });
+}
+
 type WindowAction = 'minimize' | 'toggleMaximize' | 'close';
 
 export async function windowAction(action: WindowAction): Promise<void> {

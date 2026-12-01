@@ -8,7 +8,7 @@ import { uid } from '@/core/ids';
 import { appStore, update } from '@/state/workspace';
 import { createStore, useStore } from '@/state/createStore';
 import { notify } from '@/platform/notify';
-import { chime } from '@/platform/sound';
+import { chime, playSound } from '@/platform/sound';
 import { toast } from '@/ui/toast';
 
 const KEY = 'studentos.timer.v1';
@@ -39,7 +39,7 @@ function logSession(minutes: number, s: TimerState) {
 
 function complete(s: TimerState) {
   const p = prefs();
-  chime('done');
+  playSound(p.alerts.timer, p.alerts.volume);
   if (s.phase === 'focus') {
     const m = phaseLength(s, p) / 60;
     logSession(m, s);

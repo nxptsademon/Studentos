@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { isTypingTarget, performUndo } from './actions';
 import { openTaskEditor } from '@/pages/tasks/editorStore';
-import { navigate, openSearch } from './router';
+import { navigate, openHelp, openSearch } from './router';
 
 /**
  * Global keyboard shortcuts.
@@ -13,10 +13,12 @@ import { navigate, openSearch } from './router';
 export function useGlobalShortcuts(): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === '?' && !e.ctrlKey && !isTypingTarget(e.target) && !document.querySelector('.modal')) { openHelp(); return; }
       const mod = e.ctrlKey || e.metaKey;
       if (!mod || e.altKey) return;
       const k = e.key.toLowerCase();
       if (k === 'z' && !e.shiftKey && !isTypingTarget(e.target)) { e.preventDefault(); performUndo(); }
+      else if (e.key === '/') { e.preventDefault(); openHelp(); }
       else if (k === 'k') { e.preventDefault(); openSearch(); }
       else if (e.key === ',') { e.preventDefault(); navigate('settings'); }
       else if (k === 'n' && !e.shiftKey && !document.querySelector('.modal')) { e.preventDefault(); openTaskEditor(); }

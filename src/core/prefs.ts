@@ -10,7 +10,7 @@ export const SUBJECT_COLORS = ['#ff5b14', '#2563eb', '#16a34a', '#db2777', '#7c3
 
 export const defaultAppearance = (): Appearance => ({
   sidebar: '', bgLight: '', bgDark: '', card: 'solid', radius: 12, font: 'system', icons: 'regular', iconSize: 18,
-  transparency: 0, shadow: 'soft', effects: true, density: 'comfortable'
+  transparency: 0, shadow: 'soft', effects: true, density: 'comfortable', wall: '', wallImage: ''
 });
 
 export const defaultNav = (): NavPrefs => ({ order: [], hidden: [], pinned: [], collapsed: false, width: 248, labels: true });
@@ -34,6 +34,6 @@ export function defaultPrefs(): Prefs {
     breakReminders: true, notify: { assignment: true, exam: true, homework: true, event: true, study: true },
     pomodoro: { focus: 25, short: 5, long: 15, every: 4 }, custom: { focus: 50, brk: 10 }, countdown: 30,
     look: defaultAppearance(), nav: defaultNav(), dashboards: defaultDashboards(), activeDash: 'main', dashLocked: false,
-    startPage: 'dashboard', greeting: true, greetName: '', quotes: true, customQuotes: [], city: ''
+    startPage: 'dashboard', greeting: true, greetName: '', quotes: true, customQuotes: [], city: '', alerts: { reminder: 'bell', timer: 'chime', volume: 0.7 }, themes: [], closeToTray: true
   };
 }

@@ -4,6 +4,7 @@ import { uid } from '@/core/ids';
 import { nextOccurrence } from '@/core/reminders';
 import type { Reminder, ReminderType } from '@/core/types';
 import { notify } from '@/platform/notify';
+import { playSound, SOUND_OPTIONS } from '@/platform/sound';
 import { update, useWorkspace } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import type { IconName } from '@/ui/icons';
@@ -57,6 +58,15 @@ function Editor({ r, onClose }: { r: Reminder | null; onClose: () => void }) {
             </select>
           </Field>
         )}
+        <Field label="Sound">
+          <div className="row" style={{ gap: 6 }}>
+            <select className="input" style={{ flex: 1 }} value={d.sound ?? ''} onChange={e => set({ sound: e.target.value as Reminder['sound'] })}>
+              <option value="">Default ({SOUND_OPTIONS.find(o => o.id === ws.prefs.alerts.reminder)?.label})</option>
+              {SOUND_OPTIONS.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+            <Button iconOnly icon="play" title="Preview sound" onClick={() => playSound(d.sound || ws.prefs.alerts.reminder, ws.prefs.alerts.volume)} />
+          </div>
+        </Field>
         <Field label={d.trigger === 'location' ? 'Place' : 'Place (optional)'} full><input className="input" value={d.location} placeholder="e.g. Library" onChange={e => set({ location: e.target.value })} /></Field>
       </form>
     </Modal>
@@ -83,13 +93,14 @@ export function RemindersPage() {
   const checkIn = (place: string) => {
     const hits = ws.reminders.filter(r => r.active && r.trigger === 'location' && r.location === place);
     hits.forEach(r => { void notify(r.title, `You’re at ${place}`); toast(r.title, { icon: 'mappin', body: `You’re at ${place}` }); });
+    if (hits[0]) playSound(hits[0].sound || ws.prefs.alerts.reminder, ws.prefs.alerts.volume);
   };
 
   return (
     <div className="page">
       <div className="page-head">
         <div><h1>Reminders</h1><p>{ws.reminders.filter(r => r.active).length} active · Windows notifications while StudentOS is running.</p></div>
-        <div className="row"><Button icon="bell" onClick={() => void notify('Reminder test', 'This is how StudentOS reminders look.')}>Test notification</Button><Button variant="primary" icon="plus" onClick={() => setEdit('new')}>New reminder</Button></div>
+        <div className="row"><Button icon="bell" onClick={() => { playSound(ws.prefs.alerts.reminder, ws.prefs.alerts.volume); void notify('Reminder test', 'This is how StudentOS reminders look and sound.'); }}>Test notification</Button><Button variant="primary" icon="plus" onClick={() => setEdit('new')}>New reminder</Button></div>
       </div>
       <div className="subj-grid-detail">
         <div className="col-stack">

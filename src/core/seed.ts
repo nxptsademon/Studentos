@@ -125,3 +125,14 @@ export function createSampleWorkspace(): Workspace {
   rebuildSchedules(ws);
   return ws;
 }
+
+/** A blank workspace for students who want to start from scratch (keeps preferences and bell times). */
+export function createEmptyWorkspace(name = ''): Workspace {
+  const ws = createSampleWorkspace();
+  const blankProfile = { ...ws.profile, name, school: '', major: '', minor: '', year: '', bio: '', email: '', phone: '', skills: [], languages: [], achievements: [], certificates: [], awards: [], portfolio: '', resume: '', socials: [], completedCourses: 0, priorCredits: 0, priorGpa: 0, quickNote: '' };
+  return {
+    ...ws, profile: blankProfile, subjects: [], tasks: [], notes: [], folders: [], decks: [], activities: [], reminders: [], sessions: [], events: [], blocks: [], goals: [], files: [], chats: [],
+    meta: { ...ws.meta, reviews: {}, xpBonus: 0 },
+    timetable: { ...ws.timetable, lessons: [] }
+  };
+}

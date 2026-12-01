@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { iso } from '@/core/dates';
 import { ACCENTS } from '@/core/prefs';
-import { createSampleWorkspace } from '@/core/seed';
+import { createEmptyWorkspace, createSampleWorkspace } from '@/core/seed';
 import type { CardStyle, Density, Prefs, ThemeMode } from '@/core/types';
 import { fromLegacyBackup, normalizeWorkspace, WorkspaceError } from '@/core/workspace';
 import { navigate, useRoute } from '@/app/router';
@@ -12,9 +12,13 @@ import { Icon } from '@/ui/Icon';
 import type { IconName } from '@/ui/icons';
 import { Badge, Button, Card, Segmented, Switch } from '@/ui/kit';
 import { toast } from '@/ui/toast';
+import { SoundsSection } from './SoundsSection';
+import { ThemesSection } from './ThemesSection';
 
 const SECTIONS: readonly { id: string; label: string; icon: IconName }[] = [
   { id: 'appearance', label: 'Appearance', icon: 'wand' },
+  { id: 'themes', label: 'Themes & wallpaper', icon: 'img' },
+  { id: 'sounds', label: 'Sounds & alerts', icon: 'bell' },
   { id: 'dashboard', label: 'Dashboard & sidebar', icon: 'layout' },
   { id: 'data', label: 'Data & storage', icon: 'db' },
   { id: 'about', label: 'About', icon: 'info' }
@@ -140,7 +144,7 @@ function DataPrefs() {
   const kind = useApp(s => s.storage);
   const save = useApp(s => s.save);
   const fileRef = useRef<HTMLInputElement>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmReset, setConfirmReset] = useState<'sample' | 'empty' | null>(null);
 
   const exportBackup = async () => {
     await flush();
@@ -176,13 +180,13 @@ function DataPrefs() {
         <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" aria-label="Backup file"
           onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void importBackup(f); }} />
       </Pref>
-      <Pref title="Start over with sample data" sub="Replaces everything with the demo student. Export a backup first.">
+      <Pref title="Start over" sub="Replace everything with an empty workspace or the demo student. Your theme and settings are kept. Export a backup first.">
         {confirmReset ? (
           <>
-            <Button variant="ghost" onClick={() => setConfirmReset(false)}>Cancel</Button>
-            <Button variant="danger" icon="reset" onClick={() => { replaceWorkspace(createSampleWorkspace()); setConfirmReset(false); toast('Sample data restored', { icon: 'reset' }); navigate('dashboard'); }}>Replace everything</Button>
+            <Button variant="ghost" onClick={() => setConfirmReset(null)}>Cancel</Button>
+            <Button variant="danger" icon="reset" onClick={() => { const fresh = confirmReset === 'empty' ? createEmptyWorkspace(ws.profile.name) : createSampleWorkspace(); replaceWorkspace({ ...fresh, prefs: ws.prefs }); setConfirmReset(null); toast(confirmReset === 'empty' ? 'Workspace cleared' : 'Sample data restored', { icon: 'reset' }); navigate('dashboard'); }}>{confirmReset === 'empty' ? 'Yes, clear everything' : 'Yes, load sample data'}</Button>
           </>
-        ) : <Button icon="reset" onClick={() => setConfirmReset(true)}>Reset…</Button>}
+        ) : <><Button icon="trash" onClick={() => setConfirmReset('empty')}>Start fresh…</Button><Button icon="reset" onClick={() => setConfirmReset('sample')}>Sample data…</Button></>}
       </Pref>
     </Card>
   );
@@ -193,7 +197,7 @@ function About() {
     <Card title="About StudentOS" icon="info">
       <Pref title="Version" sub="Desktop app built with Tauri 2, React and TypeScript."><span className="mono">{__APP_VERSION__}</span></Pref>
       <Pref title="Keyboard shortcuts">
-        <span className="small muted"><kbd>Ctrl</kbd> <kbd>Z</kbd> Undo · <kbd>Ctrl</kbd> <kbd>,</kbd> Settings</span>
+        <span className="small muted"><kbd>Ctrl</kbd> <kbd>K</kbd> Search · <kbd>Ctrl</kbd> <kbd>Z</kbd> Undo · <kbd>Ctrl</kbd> <kbd>/</kbd> All shortcuts</span>
       </Pref>
     </Card>
   );
@@ -216,6 +220,8 @@ export function SettingsPage() {
         </nav>
         <div>
           {active === 'appearance' && <Appearance p={prefs} />}
+          {active === 'themes' && <ThemesSection p={prefs} />}
+          {active === 'sounds' && <SoundsSection p={prefs} />}
           {active === 'dashboard' && <DashboardPrefs p={prefs} />}
           {active === 'data' && <DataPrefs />}
           {active === 'about' && <About />}

@@ -596,3 +596,42 @@ textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vert
 .pal-item .s { color: var(--ink-3); font-size: 12px; }
 .sidebar .search { cursor: default; width: 100%; text-align: left; }
 .sidebar .search:hover { border-color: var(--line-2); color: var(--ink-2); }
+
+/* ---------- wallpapers ---------- */
+:root.has-wall .content { background: var(--wall); background-attachment: fixed; }
+:root.has-wall.wall-anim .content { background-size: 400% 400%; animation: wallmove 30s ease infinite; }
+@keyframes wallmove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+:root.has-wall .page-head h1, :root.has-wall .page-head p { text-shadow: 0 1px 12px color-mix(in srgb, var(--bg) 70%, transparent); }
+:root.has-wall .card:not(.hello) { background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(14px) saturate(1.4); }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.theme-card { border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--panel); padding: 0; overflow: hidden; text-align: left; position: relative; }
+.theme-card[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--acc); }
+.theme-card .sw-prev { height: 64px; display: grid; grid-template-columns: 30% 1fr; }
+.theme-card .sw-prev i:first-child { background: var(--p-side); }
+.theme-card .sw-prev i:last-child { background: var(--p-bg); position: relative; }
+.theme-card .sw-prev i:last-child::after { content: ''; position: absolute; left: 10px; right: 10px; top: 12px; height: 22px; border-radius: 6px; background: var(--p-card); box-shadow: inset 3px 0 0 var(--p-acc); }
+.theme-card .nm { display: flex; align-items: center; gap: 6px; padding: 7px 9px; font-size: 12.5px; font-weight: 550; }
+.theme-card .x { position: absolute; top: 4px; right: 4px; }
+.wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.wall-opt { height: 56px; border-radius: 9px; border: 1px solid var(--line); background: var(--w, var(--panel-2)); background-size: cover; position: relative; padding: 0; }
+.wall-opt span { position: absolute; left: 4px; bottom: 3px; font-size: 10.5px; font-weight: 600; padding: 0 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.85); color: #111; }
+.wall-opt[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--acc); }
+.sound-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.sound-opt { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: var(--radius-2); border: 1px solid var(--line); background: var(--panel); text-align: left; }
+.sound-opt[aria-pressed='true'] { border-color: var(--acc); background: var(--acc-soft); }
+.sound-opt .icon { color: var(--acc); }
+.sound-opt small { display: block; font-size: 11px; color: var(--ink-3); }
+
+/* ---------- onboarding ---------- */
+.onb { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 6px 4px 10px; }
+.onb h2 { font-size: 20px; }
+.onb-logo { width: 56px; height: 56px; border-radius: 16px; background: var(--acc); color: var(--acc-ink); display: grid; place-items: center; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); }
+.dots i.on { background: var(--acc); width: 18px; border-radius: 4px; }
+.quickadd { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-2); padding: 0 6px 0 12px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.quickadd:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+.quickadd input { flex: 1; border: 0; outline: none; background: transparent; height: 42px; font-size: 14px; }
+.quickadd .hint { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+.qa-preview { display: flex; gap: 6px; flex-wrap: wrap; margin: -6px 0 12px 4px; }
+.nav-sep { height: 1px; background: var(--line); margin: 10px 8px; }

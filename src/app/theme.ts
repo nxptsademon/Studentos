@@ -1,5 +1,6 @@
 /** Applies appearance preferences to the document root as classes and CSS variables. */
 import { useEffect, useState } from 'react';
+import { WALLPAPERS } from '@/core/themes';
 import type { Prefs } from '@/core/types';
 
 const FONTS: Record<string, string> = {
@@ -52,6 +53,10 @@ export function applyTheme(prefs: Prefs, systemDark: boolean, root: HTMLElement 
   const bg = dark ? look.bgDark : look.bgLight;
   if (bg) s.setProperty('--bg', bg); else s.removeProperty('--bg');
   if (look.sidebar) s.setProperty('--chrome', look.sidebar); else s.removeProperty('--chrome');
+  const wall = look.wall === 'image' && look.wallImage ? `url("${look.wallImage}") center/cover no-repeat` : WALLPAPERS.find(w => w.id === look.wall)?.css ?? '';
+  root.classList.toggle('has-wall', !!wall);
+  root.classList.toggle('wall-anim', !!WALLPAPERS.find(w => w.id === look.wall)?.animated);
+  if (wall) s.setProperty('--wall', wall); else s.removeProperty('--wall');
 }
 
 export function useApplyTheme(prefs: Prefs | undefined): void {

@@ -11,11 +11,10 @@ StudentOS for Windows is a **Tauri 2** desktop app. A small Rust shell hosts a *
 ├──────────────────────────────── IPC ───────────────────────────────────┤
 │ WebView2 → React UI (src)                                             │
 │  app/        shell: title bar, sidebar, routing, theme, shortcuts     │
-│  pages/      dashboard · tasks · timetable · subjects · school · …    │
+│  pages/      dashboard · calendar · tasks · timetable · notes · …       │
 │  ui/         design-system components                                │
 │  state/      store · persistence adapters · undo                      │
 │  core/       pure domain logic (dates, tasks, timetable, import…)     │
-│  integrations/ provider contract · registry · sync engine · providers │
 │  lib/        zero-dependency ZIP/XLSX                                 │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -24,7 +23,7 @@ StudentOS for Windows is a **Tauri 2** desktop app. A small Rust shell hosts a *
 
 | Layer | May import | Notes |
 |---|---|---|
-| `core/`, `lib/`, `integrations/` (except UI) | each other | No React and no DOM access, except `DOMParser` in the XLSX reader. Functions either are pure or mutate a draft they are given. |
+| `core/`, `lib/` | each other | No React and no DOM access, except `DOMParser` in the XLSX reader. Functions either are pure or mutate a draft they are given. |
 | `state/` | `core/`, `platform/` | Owns the single workspace store, saving, and undo. |
 | `platform/` | — | The only place that talks to Tauri. It degrades gracefully in a browser (dev mode and tests). |
 | `ui/` | `state/` (toasts only) | Presentational components and the icon set. |
@@ -76,10 +75,6 @@ A task links to **one occurrence** of a lesson through `task.lesson = { id, date
 ## XLSX import pipeline
 
 `core/timetableImport.ts` works in three steps: **validate** (strict, with row-level errors and all-or-nothing behaviour), **plan** (a preview where each row is New, Already there, Clash or School lesson), then **apply** (on a draft, as one undo step). The template and the export share one column definition, so a file can be exported, edited and re-imported. See [TIMETABLE_IMPORT.md](TIMETABLE_IMPORT.md).
-
-## School integrations
-
-A provider adapter only translates its source into `SchoolData`. The engine does everything else: matching, preview, field ownership, re-sync and disconnect. See [INTEGRATIONS.md](INTEGRATIONS.md).
 
 ## Theming
 

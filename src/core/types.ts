@@ -149,6 +149,9 @@ export interface Activity {
   color: string;
 }
 
+/** Synthesized alert sounds (see platform/sound.ts). */
+export type AlertSound = 'chime' | 'bell' | 'marimba' | 'digital' | 'pop' | 'harp' | 'alarm' | 'none';
+
 export type ReminderType = 'assignment' | 'exam' | 'homework' | 'event' | 'study';
 export interface Reminder {
   id: string;
@@ -165,6 +168,8 @@ export interface Reminder {
   lead: number;
   active: boolean;
   fired: string;
+  /** Sound for this reminder; empty = the default reminder sound. */
+  sound?: AlertSound | '';
 }
 
 export interface FocusSession { id: string; date: ISODate; start: HM; minutes: number; subject: string; mode: string; task: string }
@@ -262,6 +267,9 @@ export interface Appearance {
   shadow: 'none' | 'soft' | 'strong';
   effects: boolean;
   density: Density;
+  /** Background wallpaper id ('' = none, 'image' = custom). */
+  wall: string;
+  wallImage: string;
 }
 
 export interface NavPrefs { order: string[]; hidden: string[]; pinned: string[]; collapsed: boolean; width: number; labels: boolean }
@@ -291,7 +299,14 @@ export interface Prefs {
   quotes: boolean;
   customQuotes: [string, string][];
   city: string;
+  alerts: { reminder: AlertSound; timer: AlertSound; volume: number };
+  /** Closing the window keeps StudentOS running in the system tray (so reminders still fire). */
+  closeToTray: boolean;
+  /** Saved custom themes. */
+  themes: SavedTheme[];
 }
+
+export interface SavedTheme { id: string; name: string; theme: ThemeMode; accent: string; look: Appearance }
 
 export interface Meta { reviews: Record<ISODate, number>; xpBonus: number; created: number; digest?: ISODate }
 

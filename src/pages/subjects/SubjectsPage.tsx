@@ -15,7 +15,6 @@ import { LessonEditor } from '@/pages/timetable/LessonEditor';
 import { SubjectEditor } from './SubjectEditor';
 import { timer } from '@/pages/focus/engine';
 import { openNote } from '@/pages/notes/viewState';
-import { FIELD_LABEL } from '@/integrations/types';
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 const editSubject = (id: string, label: string, fn: (s: Subject) => void) => update(label, w => { const s = w.subjects.find(x => x.id === id); if (s) fn(s); });
@@ -160,18 +159,6 @@ function SubjectDetail({ ws, s }: { ws: Workspace; s: Subject }) {
           <Button icon="edit" onClick={() => setEditing(true)}>Edit</Button>
         </div>
       </div>
-      {src && (() => {
-        const missing = (['teacher', 'email', 'room', 'credits', 'schedule', 'grades', 'attendance'] as const).filter(f => !isSynced(ws, s, f));
-        return (
-          <div className="notice" style={{ marginBottom: 16 }}><Icon name="school" size="sm" />
-            <span>Synced from {src}. Fields marked with the school icon update automatically.
-              {missing.length > 0 && <> <b>Not provided by {src}:</b> {missing.map(f => FIELD_LABEL[f].toLowerCase()).join(', ')} — fill {missing.length > 1 ? 'these' : 'this'} in yourself.</>}
-            </span>
-            <span className="spacer" />
-            <Button size="sm" onClick={() => navigate('school')}>Sync settings</Button>
-          </div>
-        );
-      })()}
 
       <div className="subj-grid-detail">
         <div className="col-stack">

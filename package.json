@@ -1,7 +1,7 @@
 {
   "name": "studentos",
   "productName": "StudentOS",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "StudentOS \u2014 the all-in-one student productivity app for Windows. Tauri 2 + React + TypeScript.",
   "private": true,
   "type": "module",
