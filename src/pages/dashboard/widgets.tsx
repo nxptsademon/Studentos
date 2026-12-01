@@ -13,6 +13,8 @@ import { lessonChip } from '@/core/tasks';
 import { Icon } from '@/ui/Icon';
 import { Badge, Card, EmptyState, ProgressBar } from '@/ui/kit';
 import { QUOTES } from './quotes';
+import { timer, useTimer } from '@/pages/focus/engine';
+import { clock, label as timerLabel, progress as timerProgress, remaining as timerRemaining } from '@/core/focusTimer';
 
 const useWs = () => useWorkspace(w => w);
 
@@ -313,6 +315,24 @@ export function NextClassWidget() {
           <div className="muted small" style={{ marginTop: 4 }}>{time12(next.start, ws.prefs.clock24)}–{time12(next.end, ws.prefs.clock24)} · {next.room || s.room} · in {duration(mins(next.start) - now)}</div>
         </div>
       )}
+    </Card>
+  );
+}
+
+export function TimerWidget() {
+  const ws = useWs();
+  const { s, now } = useTimer();
+  const p = ws.prefs;
+  return (
+    <Card title="Focus timer" icon="timer" action={<button type="button" className="card-link" onClick={() => navigate('focus')}>Open</button>}>
+      <div className="row" style={{ alignItems: 'baseline', gap: 10 }}>
+        <span className="big-num mono">{clock(timerRemaining(s, p, now))}</span><span className="muted small">{timerLabel(s)}</span>
+      </div>
+      <div style={{ margin: '10px 0 12px' }}><ProgressBar value={timerProgress(s, p, now) * 100} label="Timer progress" /></div>
+      <div className="row">
+        <button type="button" className="btn accent sm" onClick={timer.toggle}><Icon name={s.running ? 'pause' : 'play'} size="sm" />{s.running ? 'Pause' : 'Start'}</button>
+        <span className="faint small">{duration(ws.sessions.filter(x => x.date === today()).reduce((a, x) => a + x.minutes, 0))} today</span>
+      </div>
     </Card>
   );
 }

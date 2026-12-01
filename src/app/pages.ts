@@ -10,6 +10,7 @@ import { TasksPage } from '@/pages/tasks/TasksPage';
 import { TimetablePage } from '@/pages/timetable/TimetablePage';
 import { SubjectsPage } from '@/pages/subjects/SubjectsPage';
 import { SchoolPage } from '@/pages/school/SchoolPage';
+import { FocusPage } from '@/pages/focus/FocusPage';
 import type { PageId } from './router';
 
 export interface PageDef { id: PageId; label: string; icon: IconName; group: 'main' | 'system'; component: ComponentType }
@@ -19,6 +20,7 @@ export const PAGES: readonly PageDef[] = [
   { id: 'tasks', label: 'Tasks', icon: 'tasks', group: 'main', component: TasksPage },
   { id: 'timetable', label: 'Timetable', icon: 'table', group: 'main', component: TimetablePage },
   { id: 'subjects', label: 'Subjects', icon: 'book', group: 'main', component: SubjectsPage },
+  { id: 'focus', label: 'Focus', icon: 'timer', group: 'main', component: FocusPage },
   { id: 'school', label: 'School sync', icon: 'school', group: 'system', component: SchoolPage },
   { id: 'settings', label: 'Settings', icon: 'gear', group: 'system', component: SettingsPage }
 ];

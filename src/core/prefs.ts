@@ -18,7 +18,7 @@ export const defaultNav = (): NavPrefs => ({ order: [], hidden: [], pinned: [], 
 const w = (type: WidgetType, width: number, h = 0, pin = false): Widget => ({ id: `${type}-${uid().slice(0, 5)}`, type, w: width, h, pin });
 
 export const DASHBOARD_TEMPLATES: Record<'main' | 'exam' | 'minimal', { name: string; widgets: () => Widget[] }> = {
-  main: { name: 'Home', widgets: () => [w('hello', 8), w('quote', 4), w('schedule', 5), w('tasks', 7), w('deadlines', 4), w('classes', 4), w('streak', 4), w('progress', 4), w('goals', 4), w('notes', 4), w('calendar', 4), w('flashcards', 4)] },
+  main: { name: 'Home', widgets: () => [w('hello', 8), w('quote', 4), w('schedule', 5), w('tasks', 7), w('deadlines', 4), w('classes', 4), w('timer', 4), w('streak', 4), w('progress', 4), w('goals', 4), w('notes', 4), w('calendar', 4), w('flashcards', 4)] },
   exam: { name: 'Exam mode', widgets: () => [w('hello', 12), w('deadlines', 6, 0, true), w('flashcards', 6), w('goals', 6), w('calendar', 6)] },
   minimal: { name: 'Minimal', widgets: () => [w('hello', 12), w('tasks', 8), w('schedule', 4)] }
 };

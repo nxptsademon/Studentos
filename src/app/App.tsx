@@ -4,6 +4,7 @@ import { Icon } from '@/ui/Icon';
 import { Spinner } from '@/ui/kit';
 import { Toaster } from '@/ui/Toaster';
 import { TaskEditorHost } from '@/pages/tasks/TaskEditor';
+import { resumeTimer } from '@/pages/focus/engine';
 import { toast } from '@/ui/toast';
 import { ErrorBoundary } from './ErrorBoundary';
 import { pageById, PAGES } from './pages';
@@ -45,6 +46,7 @@ export function App() {
 
   useEffect(() => {
     if (status !== 'ready') return;
+    resumeTimer();
     if (firstRun && !welcomed) {
       welcomed = true;
       toast('Welcome to StudentOS', { body: 'Sample data is loaded so you can explore. Replace it any time in Settings → Data.', icon: 'spark', ttl: 7000 });

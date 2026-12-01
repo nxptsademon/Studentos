@@ -3,7 +3,8 @@ import { isDesktop, onMaximizeChange, windowAction } from '@/platform/desktop';
 import { useApp } from '@/state/workspace';
 import { Icon } from '@/ui/Icon';
 import { performUndo } from './actions';
-import { navigate } from './router';
+import { navigate, useRoute } from './router';
+import { timerText, useTimer } from '@/pages/focus/engine';
 
 /**
  * Custom Windows title bar. The window is frameless (see tauri.conf.json), so this
@@ -13,6 +14,8 @@ export function TitleBar({ title }: { title: string }) {
   const desktop = isDesktop();
   const [maximized, setMaximized] = useState(false);
   const lastUndo = useApp(s => s.undo[s.undo.length - 1]?.label);
+  const { s: tm, now } = useTimer();
+  const { page } = useRoute();
 
   useEffect(() => {
     let off: (() => void) | undefined, alive = true;
@@ -29,6 +32,7 @@ export function TitleBar({ title }: { title: string }) {
         <span className="crumb" data-tauri-drag-region>{title}</span>
       </div>
       <div className="tb-actions">
+        {tm.running && page !== 'focus' && <button type="button" className="timer-pill" onClick={() => navigate('focus')} title="Open Focus"><Icon name="timer" size="sm" />{timerText(tm, now)}</button>}
         <button type="button" className="tb-btn" onClick={performUndo} disabled={!lastUndo}
           title={lastUndo ? `Undo “${lastUndo}” (Ctrl+Z)` : 'Nothing to undo'} aria-label={lastUndo ? `Undo ${lastUndo}` : 'Nothing to undo'}>
           <Icon name="undo" size="sm" /><span>Undo</span>

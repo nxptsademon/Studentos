@@ -149,11 +149,11 @@ CI also runs the web app's end-to-end Playwright suite.
 
 ## Roadmap
 
-Ported so far: dashboard, tasks, timetable with XLSX import, subjects, school sync, settings and personalization, undo.
+Ported so far: dashboard, tasks, timetable with XLSX import, subjects, focus timer, school sync, settings and personalization, undo.
 
 Next, in order:
 1. Calendar and planner (time blocking, linked to tasks and lessons)
-2. Focus timer with native Windows notifications
+2. ~~Focus timer with native Windows notifications~~ (done in 0.3.0)
 3. Notes (Markdown + LaTeX) and flashcards (spaced repetition)
 4. Reminders, analytics, activities and profile
 5. Theme presets and custom theme export/import; widget resizing by dragging

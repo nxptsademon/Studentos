@@ -10,6 +10,8 @@ import { Button } from '@/ui/kit';
 import { Confirm, Field, Modal } from '@/ui/Modal';
 import { toast } from '@/ui/toast';
 import { closeTaskEditor, useTaskEditor } from './editorStore';
+import { timer } from '@/pages/focus/engine';
+import { navigate } from '@/app/router';
 
 type ItemKind = 'checklist' | 'subtasks';
 
@@ -121,6 +123,7 @@ function Editor({ id, defaults }: { id: string | null; defaults: Partial<Task> }
       {!isNew && <>
         <Button variant="danger" icon="trash" onClick={() => setConfirmDelete(true)}>Delete</Button>
         <Button icon="archive" onClick={archive}>{d.archived ? 'Unarchive' : 'Archive'}</Button>
+        <Button icon="timer" onClick={() => { timer.focusOn(d.subject, d.id); closeTaskEditor(); navigate('focus'); }}>Focus on this</Button>
       </>}
       <span className="spacer" />
       <Button onClick={closeTaskEditor}>Cancel</Button>

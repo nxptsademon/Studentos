@@ -13,6 +13,7 @@ import { changeStatus } from '@/pages/tasks/actions';
 import { openTaskEditor } from '@/pages/tasks/editorStore';
 import { LessonEditor } from '@/pages/timetable/LessonEditor';
 import { SubjectEditor } from './SubjectEditor';
+import { timer } from '@/pages/focus/engine';
 import { FIELD_LABEL } from '@/integrations/types';
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
@@ -153,6 +154,7 @@ function SubjectDetail({ ws, s }: { ws: Workspace; s: Subject }) {
           <p className="muted" style={{ marginTop: 4 }}>{[s.code, s.credits ? `${s.credits} credits` : '', s.teacher].filter(Boolean).join(' · ')}</p>
         </div>
         <div className="row">
+          <Button variant="accent" icon="timer" onClick={() => { timer.focusOn(s.id, ''); navigate('focus'); }}>Study now</Button>
           <Button icon="plus" onClick={() => openTaskEditor(null, { subject: s.id })}>Add task</Button>
           <Button icon="edit" onClick={() => setEditing(true)}>Edit</Button>
         </div>

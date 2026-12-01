@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { WidgetType } from '@/core/types';
 import type { IconName } from '@/ui/icons';
-import { CalendarWidget, ClassesWidget, DeadlinesWidget, FlashcardsWidget, GoalsWidget, HelloWidget, NextClassWidget, NotesWidget, ProgressWidget, QuoteWidget, ScheduleWidget, StreakWidget, TasksWidget } from './widgets';
+import { CalendarWidget, ClassesWidget, DeadlinesWidget, FlashcardsWidget, GoalsWidget, HelloWidget, NextClassWidget, NotesWidget, ProgressWidget, QuoteWidget, ScheduleWidget, StreakWidget, TasksWidget, TimerWidget } from './widgets';
 
 export interface WidgetDef { type: WidgetType; name: string; icon: IconName; width: number; component: ComponentType }
 
@@ -11,6 +11,7 @@ export const WIDGETS: readonly WidgetDef[] = [
   { type: 'quote', name: 'Quote of the day', icon: 'bulb', width: 4, component: QuoteWidget },
   { type: 'schedule', name: 'Today’s schedule', icon: 'clock', width: 5, component: ScheduleWidget },
   { type: 'tasks', name: 'Up next', icon: 'tasks', width: 7, component: TasksWidget },
+  { type: 'timer', name: 'Focus timer', icon: 'timer', width: 4, component: TimerWidget },
   { type: 'next', name: 'Next class', icon: 'school', width: 4, component: NextClassWidget },
   { type: 'deadlines', name: 'Deadlines & exams', icon: 'flag', width: 4, component: DeadlinesWidget },
   { type: 'classes', name: 'Subjects', icon: 'book', width: 4, component: ClassesWidget },

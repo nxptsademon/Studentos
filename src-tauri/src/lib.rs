@@ -21,6 +21,7 @@ pub fn run() {
     builder
         // Remembers window size, position and maximized state between launches.
         .plugin(tauri_plugin_window_state::Builder::default().build())
+        .plugin(tauri_plugin_notification::init())
         .invoke_handler(tauri::generate_handler![
             storage::load_workspace,
             storage::save_workspace,
