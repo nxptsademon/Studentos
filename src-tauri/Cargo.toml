@@ -1,6 +1,6 @@
 [package]
 name = "studentos"
-version = "0.4.0"
+version = "0.5.0"
 description = "StudentOS — the all-in-one student productivity app"
 authors = ["StudentOS contributors"]
 edition = "2021"

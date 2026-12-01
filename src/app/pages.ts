@@ -14,6 +14,9 @@ import { FocusPage } from '@/pages/focus/FocusPage';
 import { NotesPage } from '@/pages/notes/NotesPage';
 import { FlashcardsPage } from '@/pages/flashcards/FlashcardsPage';
 import { CalendarPage } from '@/pages/calendar/CalendarPage';
+import { RemindersPage } from '@/pages/reminders/RemindersPage';
+import { AnalyticsPage } from '@/pages/analytics/AnalyticsPage';
+import { ProfilePage } from '@/pages/profile/ProfilePage';
 import type { PageId } from './router';
 
 export interface PageDef { id: PageId; label: string; icon: IconName; group: 'main' | 'system'; component: ComponentType }
@@ -27,6 +30,9 @@ export const PAGES: readonly PageDef[] = [
   { id: 'focus', label: 'Focus', icon: 'timer', group: 'main', component: FocusPage },
   { id: 'notes', label: 'Notes', icon: 'note', group: 'main', component: NotesPage },
   { id: 'flashcards', label: 'Flashcards', icon: 'layers', group: 'main', component: FlashcardsPage },
+  { id: 'reminders', label: 'Reminders', icon: 'bell', group: 'main', component: RemindersPage },
+  { id: 'analytics', label: 'Analytics', icon: 'chart', group: 'main', component: AnalyticsPage },
+  { id: 'profile', label: 'Profile', icon: 'user', group: 'main', component: ProfilePage },
   { id: 'school', label: 'School sync', icon: 'school', group: 'system', component: SchoolPage },
   { id: 'settings', label: 'Settings', icon: 'gear', group: 'system', component: SettingsPage }
 ];
