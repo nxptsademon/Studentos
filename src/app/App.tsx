@@ -54,7 +54,7 @@ export function App() {
   // Respect the start page preference once, after loading.
   const startPage = prefs?.startPage;
   useEffect(() => {
-    if (status === 'ready' && (startPage === 'settings' || startPage === 'dashboard' || startPage === 'tasks')) navigate(startPage);
+    if (status === 'ready' && (startPage === 'settings' || startPage === 'dashboard' || startPage === 'tasks' || startPage === 'timetable')) navigate(startPage);
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (status === 'loading') {

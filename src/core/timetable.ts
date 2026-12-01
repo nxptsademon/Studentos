@@ -1,5 +1,5 @@
 /** Timetable model: lessons and bell periods are the single source of truth for class times. */
-import { addDays, diffDays, dow, monday, today } from './dates';
+import { addDays, diffDays, dow, hm, mins, monday, today } from './dates';
 import { uid } from './ids';
 import type { ISODate, Lesson, Task, Timetable, WeekType, Weekday, Workspace } from './types';
 
@@ -50,4 +50,54 @@ export function buildTimetableFromSubjects(ws: Pick<Workspace, 'subjects' | 'pro
     src: s.sync?.own.schedule ? `school:${s.sync.own.schedule}` : 'manual'
   })));
   return { periods, lessons, weekARef: monday(ws.profile.semester.start || today()), version: 1 };
+}
+
+/* ---------------- editing ---------------- */
+
+/** Period number for a start time, creating a new bell period when none fits. Mutates `tt.periods`. */
+export function periodFor(tt: Timetable, start: string, end?: string): number {
+  const P = tt.periods;
+  let p = P.find(x => x.start === start) ?? P.find(x => mins(x.start) <= mins(start) && mins(x.end) > mins(start));
+  if (!p) {
+    p = { n: Math.max(0, ...P.map(x => x.n)) + 1, start, end: end || hm(mins(start) + 45) };
+    P.push(p);
+  }
+  return p.n;
+}
+
+/** Move tasks linked to `lesson` along when its day or start time changed (school-locked fields stay). */
+export function carryTasks(ws: Pick<Workspace, 'tasks' | 'integrations'>, lesson: Lesson, old: Pick<Lesson, 'day' | 'start'>): number {
+  const live = new Set(ws.integrations.connections.map(c => c.id));
+  let moved = 0;
+  for (const t of ws.tasks) {
+    if (t.lesson?.id !== lesson.id || t.archived) continue;
+    const locked = (f: string) => !!t.ext && live.has(t.ext.conn) && (t.ext.fields ?? ['title', 'due', 'time']).includes(f);
+    if (old.day !== lesson.day && t.lesson.date) {
+      const nd = addDays(monday(t.lesson.date), (lesson.day + 6) % 7);
+      if (t.due === t.lesson.date && !locked('due')) t.due = nd;
+      t.lesson = { ...t.lesson, date: nd };
+      moved++;
+    }
+    if (old.start !== lesson.start && t.time === old.start && !locked('time')) t.time = lesson.start;
+  }
+  return moved;
+}
+
+export type OrphanAction = { kind: 'keep' } | { kind: 'move'; to: string } | { kind: 'delete' };
+
+/** Remove a lesson and decide what happens to its linked tasks. School-imported tasks are only unlinked. */
+export function removeLesson(ws: Pick<Workspace, 'tasks' | 'timetable' | 'subjects' | 'integrations'>, lessonId: string, action: OrphanAction = { kind: 'keep' }): { unlinked: number; moved: number; deleted: number } {
+  const live = new Set(ws.integrations.connections.map(c => c.id));
+  const target = action.kind === 'move' ? ws.timetable.lessons.find(l => l.id === action.to) : undefined;
+  let unlinked = 0, moved = 0, deleted = 0;
+  ws.tasks = ws.tasks.filter(t => {
+    if (t.lesson?.id !== lessonId) return true;
+    if (action.kind === 'delete' && !(t.ext && live.has(t.ext.conn))) { deleted++; return false; }
+    if (target && action.kind === 'move') { t.lesson = { id: target.id, date: lessonDate(target, t.lesson.date || today()) }; moved++; }
+    else { delete t.lesson; unlinked++; }
+    return true;
+  });
+  ws.timetable.lessons = ws.timetable.lessons.filter(l => l.id !== lessonId);
+  rebuildSchedules(ws);
+  return { unlinked, moved, deleted };
 }

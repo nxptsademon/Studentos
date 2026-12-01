@@ -317,3 +317,33 @@ textarea.input { height: auto; min-height: 84px; padding: 9px 11px; resize: vert
 .tcal-n { font: 600 12px var(--mono); color: var(--ink-2); padding: 0 2px 2px; }
 .tchip { display: flex; align-items: center; gap: 6px; text-align: left; border: 0; border-left: 3px solid var(--c); background: var(--panel-2); border-radius: 5px; padding: 3px 6px; font-size: 12px; font-weight: 500; cursor: grab; }
 .tchip.done { opacity: 0.55; text-decoration: line-through; }
+
+/* ---------- timetable ---------- */
+.ttgrid { display: grid; gap: 6px; }
+.tt-corner { }
+.tt-dh { font-size: 12.5px; font-weight: 600; color: var(--ink-2); padding: 4px 8px; }
+.tt-dh.today { color: var(--acc); }
+.tt-ph { display: flex; flex-direction: column; justify-content: center; gap: 2px; font-size: 12px; color: var(--ink-2); padding: 0 4px; }
+.tt-ph .mono { font-size: 11px; color: var(--ink-3); }
+.tt-cell { min-height: 78px; border-radius: var(--radius-2); display: flex; flex-direction: column; gap: 4px; }
+.tt-cell.today { background: color-mix(in srgb, var(--acc) 4%, transparent); }
+.tt-lesson { flex: 1; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: var(--radius-2); padding: 7px 9px; display: flex; flex-direction: column; gap: 3px; box-shadow: var(--shadow); cursor: default; font-size: 13px; min-width: 0; }
+.tt-lesson:hover { border-color: var(--line-2); border-left-color: var(--c); }
+.tt-lesson.now { box-shadow: 0 0 0 2px var(--acc-line); }
+.tt-task { display: flex; align-items: center; gap: 5px; border: 0; background: var(--acc-soft); color: var(--ink); border-radius: 5px; padding: 2px 6px; font-size: 11.5px; font-weight: 500; text-align: left; min-width: 0; }
+.tt-task .icon { color: var(--acc); }
+.tt-task.done { opacity: 0.55; text-decoration: line-through; }
+.tt-add { display: none; align-items: center; gap: 4px; border: 0; background: none; color: var(--ink-3); font-size: 11.5px; padding: 1px 2px; align-self: flex-start; }
+.tt-lesson:hover .tt-add, .tt-lesson:focus-within .tt-add { display: inline-flex; }
+.tt-add:hover { color: var(--acc); }
+.tt-empty { flex: 1; min-height: 78px; border: 1px dashed transparent; border-radius: var(--radius-2); background: transparent; color: transparent; display: grid; place-items: center; }
+.tt-empty:hover, .tt-empty:focus-visible { border-color: var(--line-2); color: var(--ink-3); background: var(--panel-2); }
+.table-wrap { overflow: auto; max-height: 46vh; border: 1px solid var(--line); border-radius: var(--radius-2); }
+.ttprev { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ttprev th { position: sticky; top: 0; background: var(--panel-2); text-align: left; font-weight: 600; color: var(--ink-2); padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.ttprev td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.nowrap { white-space: nowrap; }
+.errlist { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink); user-select: text; }
+.opt-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-2); font-size: 13px; }
+.opt-row input[type='radio'] { margin-top: 3px; accent-color: var(--acc); }
+.col-gap { display: flex; flex-direction: column; gap: 8px; }

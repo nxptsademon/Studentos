@@ -7,6 +7,7 @@ import type { IconName } from '@/ui/icons';
 import { DashboardPage } from '@/pages/dashboard/DashboardPage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
 import { TasksPage } from '@/pages/tasks/TasksPage';
+import { TimetablePage } from '@/pages/timetable/TimetablePage';
 import type { PageId } from './router';
 
 export interface PageDef { id: PageId; label: string; icon: IconName; group: 'main' | 'system'; component: ComponentType }
@@ -14,6 +15,7 @@ export interface PageDef { id: PageId; label: string; icon: IconName; group: 'ma
 export const PAGES: readonly PageDef[] = [
   { id: 'dashboard', label: 'Dashboard', icon: 'home', group: 'main', component: DashboardPage },
   { id: 'tasks', label: 'Tasks', icon: 'tasks', group: 'main', component: TasksPage },
+  { id: 'timetable', label: 'Timetable', icon: 'table', group: 'main', component: TimetablePage },
   { id: 'settings', label: 'Settings', icon: 'gear', group: 'system', component: SettingsPage }
 ];
 
