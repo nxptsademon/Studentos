@@ -5,17 +5,18 @@ import { clock, focusedMinutes, initialTimer, label, nextPhase, phaseLength, rem
 const p = defaultPrefs();
 describe('focus timer', () => {
   it('counts down, pauses and resumes', () => {
+    const T = 1_000_000;
     let s = initialTimer();
-    expect(remaining(s, p, 0)).toBe(25 * 60);
-    s = toggle(s, p, 0);
+    expect(remaining(s, p, T)).toBe(25 * 60);
+    s = toggle(s, p, T);
     expect(label(s)).toBe('Focus');
-    expect(remaining(s, p, 60_000)).toBe(24 * 60);
-    s = toggle(s, p, 60_000);
+    expect(remaining(s, p, T + 60_000)).toBe(24 * 60);
+    s = toggle(s, p, T + 60_000);
     expect(label(s)).toBe('Paused');
-    expect(remaining(s, p, 999_999)).toBe(24 * 60);
-    expect(focusedMinutes(s, p, 999_999)).toBe(1);
-    s = toggle(s, p, 100_000);
-    expect(remaining(s, p, 160_000)).toBe(23 * 60);
+    expect(remaining(s, p, T + 999_999)).toBe(24 * 60);
+    expect(focusedMinutes(s, p, T + 999_999)).toBe(1);
+    s = toggle(s, p, T + 100_000);
+    expect(remaining(s, p, T + 160_000)).toBe(23 * 60);
   });
   it('cycles pomodoro phases with a long break every N', () => {
     let s = initialTimer();
